@@ -1,0 +1,7 @@
+pydantic>=2.7
+pyyaml>=6.0
+pandas>=2.2
+tqdm>=4.66
+opencv-python>=4.9
+pytesseract>=0.3.10
+Pillow>=10.3

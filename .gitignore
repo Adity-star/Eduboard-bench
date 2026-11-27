@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Outputs and large generated files
+outputs/videos/*
+!outputs/videos/.gitkeep
+outputs/frames/*
+!outputs/frames/.gitkeep
+outputs/ocr/*
+!outputs/ocr/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
+
+# Model artifacts
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

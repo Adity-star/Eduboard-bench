@@ -1,0 +1,28 @@
+project:
+  name: eduboard-bench
+  version: 0.1.0
+
+benchmark:
+  prompt_files:
+    - data/prompts/math.jsonl
+    - data/prompts/science.jsonl
+    - data/prompts/english.jsonl
+  max_prompts: 50
+  output_dir: outputs
+
+generation:
+  provider: dummy
+  model: dummy-whiteboard-v1
+  duration_seconds: 20
+  fps: 12
+  resolution: "1024x576"
+
+evaluation:
+  ocr_engine: tesseract
+  text_similarity_threshold: 0.8
+  temporal_window_seconds: 2
+  judge_model: none
+
+report:
+  output_csv: outputs/reports/metrics.csv
+  output_markdown: outputs/reports/report.md
