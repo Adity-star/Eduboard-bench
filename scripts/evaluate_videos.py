@@ -69,6 +69,18 @@ def main() -> None:
         help="Evaluate only these prompt IDs.",
     )
 
+    parser.add_argument(
+        "--judge",
+        default="dummy",
+        help="Judge provider: dummy or gemini.",
+    )
+
+    parser.add_argument(
+        "--judge-model",
+        default=None,
+        help="Judge model name, for example gemini-2.5-flash.",
+    )
+
     args = parser.parse_args()
 
     try:
@@ -107,16 +119,26 @@ def main() -> None:
             result = evaluate_video_text(
                 video_path=video_path,
                 expected_text=record.expected_text,
+                expected_steps=record.expected_steps,
+                expected_draw_order=record.expected_draw_order,
                 frames_directory=frames_directory / record.id,
                 ocr_output_path=ocr_directory / f"{record.id}.json",
                 frame_interval=args.frame_interval,
+                judge_provider=args.judge,
+                judge_model=args.judge_model,
             )
 
         except Exception as error:
-            print(f"Failed to evaluate {record.id}: {error}")
+            import traceback
+
+            print(f"\nFailed to evaluate {record.id}")
+            print(f"Error: {error}")
+            traceback.print_exc()
             continue
 
         temporal_result = result["temporal_consistency"]
+
+        judge_result = result["judge"]
 
         metric_rows.append(
             {
@@ -130,18 +152,22 @@ def main() -> None:
                 "text_rendering_accuracy": result[
                     "text_rendering_accuracy"
                 ],
-                "temporal_consistency": temporal_result[
+                "temporal_consistency": result["temporal_consistency"][
                     "overall_temporal_consistency"
                 ],
-                "stable_text_count": temporal_result[
-                    "stable_text_count"
+                "instruction_following_score": judge_result[
+                    "instruction_following_score"
                 ],
-                "minimum_consecutive_frames": temporal_result[
-                    "minimum_consecutive_frames"
+                "stroke_order_score": judge_result[
+                    "stroke_order_score"
                 ],
-                "missing_expected_text": "; ".join(
-                    result["missing_expected_text"]
+                "missing_steps": "; ".join(
+                    judge_result["missing_steps"]
                 ),
+                "order_issues": "; ".join(
+                    judge_result["order_issues"]
+                ),
+                "judge_explanation": judge_result["explanation"],
             }
         )
 
@@ -151,16 +177,15 @@ def main() -> None:
 
     metrics = pd.DataFrame(metric_rows)
 
-    metrics_csv = reports_directory / "temporal_metrics.csv"
+    metrics_csv = reports_directory / "full_metrics.csv"
     metrics.to_csv(metrics_csv, index=False, encoding="utf-8")
 
-    average_text_accuracy = metrics[
-        "text_rendering_accuracy"
+    average_text_accuracy = metrics["text_rendering_accuracy"].mean()
+    average_temporal_consistency = metrics["temporal_consistency"].mean()
+    average_instruction_following = metrics[
+        "instruction_following_score"
     ].mean()
-
-    average_temporal_consistency = metrics[
-        "temporal_consistency"
-    ].mean()
+    average_stroke_order = metrics["stroke_order_score"].mean()
 
     summary_path = reports_directory / "summary.md"
 
@@ -185,8 +210,10 @@ def main() -> None:
                     "matched_text_count",
                     "text_rendering_accuracy",
                     "temporal_consistency",
-                    "stable_text_count",
-                    "missing_expected_text",
+                    "instruction_following_score",
+                    "stroke_order_score",
+                    "missing_steps",
+                    "order_issues",
                 ]
             ].to_markdown(index=False)
         )
@@ -201,3 +228,15 @@ def main() -> None:
         f"Average temporal consistency: "
         f"{average_temporal_consistency:.2%}"
     )
+    print(
+        f"Average instruction following: "
+        f"{average_instruction_following:.2%}/100"
+    )
+    print(
+        f"Average stroke order: "
+        f"{average_stroke_order:.2%}/100"
+    )
+
+
+if __name__ == "__main__":
+    main()

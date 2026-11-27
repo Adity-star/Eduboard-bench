@@ -8,12 +8,15 @@ import pytesseract
 from ..evaluation.temporal_consistency import calculate_temporal_consistency
 from ..utils.text import normalize_text
 
+from ..evaluation.registry import get_judge
+
 PathLike = Union[str, Path]
 
 # Windows users: update this path if needed.
-# pytesseract.pytesseract.tesseract_cmd = (
-#     r"C:\Program Files\Tesseract-OCR"
-# )
+_default_tesseract = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+if Path(_default_tesseract).exists():
+    pytesseract.pytesseract.tesseract_cmd = _default_tesseract
 
 
 
@@ -49,9 +52,13 @@ def extract_text_from_frame(frame_path: PathLike) -> str:
 def evaluate_video_text(
     video_path: PathLike,
     expected_text: list[str],
+    expected_steps: list[str],
+    expected_draw_order: list[str],
     frames_directory: PathLike,
     ocr_output_path: PathLike,
     frame_interval: int = 6,
+    judge_provider: str = "dummy",
+    judge_model: str | None = None,
 ) -> dict:
     """Extract frames, OCR them, and calculate text-rendering accuracy."""
 
@@ -93,7 +100,27 @@ def evaluate_video_text(
         )
 
     temporal_result = calculate_temporal_consistency(
-        [item["recognized_text"] for item in frame_results]
+        frame_results,
+        expected_text,
+    )
+
+    recognized_frame_text = [
+    frame_result.get("recognized_text", "")
+    for frame_result in frame_results
+    ]
+
+    judge_kwargs = {}
+
+    if judge_model:
+        judge_kwargs["model"] = judge_model
+
+    judge = get_judge(judge_provider, **judge_kwargs)
+
+    judge_result = judge.evaluate(
+        prompt=str(video_path.parent.name),
+        expected_steps=expected_steps,
+        expected_draw_order=expected_draw_order,
+        recognized_frame_text=recognized_frame_text,
     )
 
     total_expected = len(expected_normalized)
@@ -134,6 +161,7 @@ def evaluate_video_text(
             }
         ],
         "frame_results": frame_results,
+        "judge": judge_result.model_dump(),
     }
     ocr_output_path.parent.mkdir(parents=True, exist_ok=True)
 
