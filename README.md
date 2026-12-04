@@ -1,147 +1,174 @@
 # EduBoard-Bench
 
-**EduBoard-Bench** is an open, model-agnostic benchmark for evaluating AI-generated educational videos. Version 1.0 covers English-language educational content in mathematics, physics, and English language across primary through undergraduate levels.
+An open benchmark for evaluating AI-generated educational whiteboard videos on
+text accuracy, temporal consistency, teaching sequence, and mathematical correctness.
 
-## Why it matters
-
-General video-quality metrics miss the failures that matter most in educational videos:
-
-- Equations appear garbled or change between frames.
-- The teacher writes steps in the wrong order.
-- Diagrams do not match the explanation.
-- Key derivation steps are skipped entirely.
-- Text that should persist across a lesson flickers in and out.
-
-EduBoard-Bench evaluates these education-specific failure modes directly, using a reproducible pipeline that combines OCR, symbolic algebra checking, and optional LLM judging.
+> **Current status:** The benchmark pipeline is complete and tested end-to-end on a
+> programmatic dummy generator. Real model (CogVideoX-2B) runs are blocked by a
+> protobuf dependency error on the test GPU. All scores below are from the dummy
+> generator — they measure the pipeline, not AI model quality. See
+> [Limitations](#limitations).
 
 ---
 
-## Supported scope (v1.0)
+## Results (dummy generator — pipeline validation only)
 
-| Dimension | Coverage |
-|---|---|
-| Language | English only |
-| Subjects | Mathematics, Physics, English Language |
-| Levels | Primary (grades 1–5), Middle (6–8), Secondary (9–12), Undergraduate |
-| Teaching formats | Whiteboard (primary), Animation, Slides, Virtual teacher |
-| Total prompts | 30 (dev / validation / test splits) |
+| Metric | Mean | 95% CI | n |
+|--------|------|--------|---|
+| Text Accuracy | 75.00% | [56.7%, 93.3%] | 10 |
+| Temporal Consistency | 71.67% | [50.0%, 93.3%] | 10 |
+| Instruction Following | 95.00% | [85.0%, 100.0%] | 10 |
+| Stroke Order | 95.00% | [85.0%, 100.0%] | 10 |
+| Math Correctness | n/a | — | 0 |
+| **Aggregate (weighted)** | **86.08%** | **[78.1%, 95.0%]** | **10** |
+
+**⚠ Instruction following and stroke order are inflated** because the dummy generator
+literally embeds step names in the video frames. These numbers do not reflect AI model
+capability. See [docs/failure_modes.md](docs/failure_modes.md).
+
+Full report with per-subject and per-difficulty breakdowns:
+[outputs/reports/report.md](outputs/reports/report.md)
 
 ---
 
-## Evaluation metrics
+## Example output (dummy generator)
 
-| Metric | Module | Score range |
-|---|---|---|
-| Text accuracy | `evaluation.text_accuracy` | [0, 1] |
-| Temporal consistency | `evaluation.temporal_consistency` | [0, 1] |
-| Instruction following | `evaluation.instruction_following` | [0, 1] |
-| Mathematical correctness | `evaluation.mathematical_correctness` | [0, 1] |
-| Stroke / drawing order | `evaluation.stroke_order` | [0, 1] |
-| **Aggregate** | `evaluation.aggregate` | [0, 1] |
+*Left: extracted frame. Right: OCR output vs expected text.*
 
-Full metric definitions — including formulas, inputs, outputs, and failure conditions — are in [`docs/metrics.md`](docs/metrics.md).
+**Best case — `english_sentence_structure_001`** (aggregate 100%)
+
+![english_sentence_structure_001 best](outputs/gifs/dummy-whiteboard-v1/english_sentence_structure_001_best.gif)
+
+**Worst case — `math_linear_equation_001`** (aggregate 76.7%, text_accuracy 33%)
+
+![math_linear_equation_001 worst](outputs/gifs/dummy-whiteboard-v1/math_linear_equation_001_worst.gif)
+
+**Failure example — `science_circuit_001`** (instruction_following 50%)
+
+![science_circuit_001 worst](outputs/gifs/dummy-whiteboard-v1/science_circuit_001_worst.gif)
+
+---
+
+## What it evaluates
+
+Standard video-quality metrics miss the failures that matter most in educational content:
+
+- Equations rendered garbled or changed between frames
+- Teaching steps shown in the wrong order
+- Required steps omitted entirely
+- Text written then erased mid-lesson (temporal flicker)
+- Symbols substituted (`×` → `x`, `²` dropped)
+
+EduBoard-Bench measures these directly using OCR, symbolic algebra checking, and
+an optional LLM judge.
+
+---
+
+## Metrics
+
+| Metric | Method | Score |
+|--------|--------|-------|
+| Text accuracy | Tesseract OCR + token recall | [0, 1] |
+| Temporal consistency | Persistence across frames (LIS) | [0, 1] |
+| Instruction following | Step keyword recall | [0, 1] |
+| Stroke / drawing order | Longest increasing subsequence | [0, 1] |
+| Mathematical correctness | SymPy algebraic equivalence | [0, 1] |
+| **Aggregate** | Weighted mean | [0, 1] |
+
+Weights: text 20%, temporal 20%, instruction 20%, stroke 15%, math 15%, pedagogy 10%.
+Full definitions: [docs/metrics.md](docs/metrics.md).
+
+---
+
+## Dataset
+
+50 prompts across 3 subjects, 4 difficulty levels:
+
+| Subject | n | Difficulty range |
+|---------|---|-----------------|
+| Mathematics | 18 | foundational → advanced |
+| English | 16 | foundational → advanced |
+| Physics | 16 | easy → advanced |
+
+Splits: 31 dev / 12 validation / 7 test.
+
+Each prompt has `expected_text`, `expected_steps`, `expected_equations`,
+`expected_draw_order`, and `failure_mode_tags`. Schema: [`src/eduboard_bench/schemas.py`](src/eduboard_bench/schemas.py).
 
 ---
 
 ## Installation
 
 ```bash
-git clone https://github.com/your-org/eduboard-bench
-cd eduboard-bench
-pip install -e .              # core dependencies
-pip install -e ".[dev]"       # adds pytest
-pip install -e ".[llm]"       # adds google-genai for Gemini judging
-pip install -e ".[replicate]" # adds Replicate provider
-pip install -e ".[generators]" # adds diffusers for real model adapters (CogVideoX, LTX-Video)
+git clone https://github.com/Adity-star/Eduboard-bench.git
+cd Eduboard-bench
+pip install -e .
 ```
 
-Requires Python 3.10+ and [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) installed on the system.
-
-**GPU users**: See **[GPU Quickstart Guide](docs/gpu_quickstart.md)** for running real video generation models on Colab/Kaggle.
-
----
-
-## GPU Generation with Real Models (New!)
-
-EduBoard-Bench now supports **real open video generation models** via Hugging Face diffusers:
-
-| Model | VRAM | License | Speed | Quality |
-|-------|------|---------|-------|---------|
-| **CogVideoX-2B** | ~12GB | Apache 2.0 | Medium | Good |
-| **LTX-Video 2B** | ~10GB | Custom* | Fast | Good |
-
-\* Free for entities with <$10M annual revenue
-
-**Quick GPU test** (Colab/Kaggle):
-
+**For real model generation** (requires 16GB GPU):
 ```bash
-# Generate 3 videos with CogVideoX-2B
-python scripts/run_adapter_benchmark.py \
-    --model cogvideox-2b \
-    --limit 3 \
-    --seed 42
-
-# Resume if interrupted
-python scripts/run_adapter_benchmark.py \
-    --model cogvideox-2b \
-    --limit 10 \
-    --resume
+pip install -e ".[generators]"   # diffusers, accelerate, torch
 ```
 
-See **[GPU Quickstart Guide](docs/gpu_quickstart.md)** for full setup, troubleshooting, and model comparison.
+**For fine-tuning** (requires 16GB GPU):
+```bash
+pip install -e ".[finetune]"     # adds peft, tensorboard
+```
+
+Requires Python 3.10+. For OCR: [Tesseract](https://github.com/tesseract-ocr/tesseract).
 
 ---
 
 ## Quickstart
 
-### 1. Validate the benchmark prompts
+### Validate prompts
 
 ```bash
-eduboard-bench validate
+python scripts/validate_prompt.py
+# Loaded 50 prompts. Difficulty: foundational=4, easy=28, intermediate=14, advanced=4
 ```
 
-### 2. Generate test videos (offline dummy generator)
+### Generate videos (dummy, no GPU)
 
 ```bash
-eduboard-bench generate --provider dummy --limit 5
+python scripts/run_benchmark.py --provider dummy --limit 5
 ```
 
-### 3. Evaluate the generated videos
+### Generate with real models (Colab/Kaggle — 16GB GPU)
 
 ```bash
-eduboard-bench evaluate --judge dummy
+# Fix the protobuf issue first:
+pip install -q --upgrade sentencepiece protobuf
+# Then restart runtime and run:
+python scripts/run_adapter_benchmark.py --model cogvideox-2b --limit 3 --seed 42
 ```
 
-### 4. Build a report from existing OCR outputs
+### Evaluate
 
 ```bash
-eduboard-bench report
+python scripts/evaluate_videos.py \
+    --files data/prompts/maths.json \
+    --videos-dir outputs/videos \
+    --reports-dir outputs/reports
 ```
 
-### 5. Run the full pipeline in one command
+### Full report + GIFs
 
 ```bash
-eduboard-bench run --provider dummy --limit 5
+python scripts/make_report.py --gifs
 ```
 
----
+### Human annotation (Gradio UI)
 
-## Example prompt
+```bash
+pip install gradio
+python scripts/annotate.py --videos-dir outputs/videos
+```
 
-```json
-{
-  "id": "math_quadratic_formula_001",
-  "subject": "mathematics",
-  "grade": "class_10",
-  "prompt": "Draw a whiteboard teaching the quadratic formula. Write the standard form ax^2 + bx + c = 0, then state the formula, and solve x^2 - 5x + 6 = 0.",
-  "expected_text": ["ax^2 + bx + c = 0", "x = 2", "x = 3"],
-  "expected_steps": ["Write standard form", "State formula", "Identify a, b, c", "Substitute", "Find roots"],
-  "expected_equations": ["x^2 - 5*x + 6 = 0", "x = 2", "x = 3"],
-  "expected_draw_order": ["standard form", "formula", "example equation", "substitution", "roots"],
-  "split": "dev",
-  "track": "v1",
-  "difficulty": "intermediate"
-}
+### Metric validation (Spearman ρ vs human labels)
+
+```bash
+python scripts/validate_metrics.py --results outputs/reports/results.json
 ```
 
 ---
@@ -149,79 +176,94 @@ eduboard-bench run --provider dummy --limit 5
 ## Repository structure
 
 ```
-eduboard-bench/
-├── config/                  # YAML configuration files
+├── config/
+│   ├── models/              # cogvideox-2b.yaml, ltx-video-2b.yaml
+│   └── finetune/            # cogvideox_lora.yaml
 ├── data/
-│   ├── prompts/             # Benchmark prompt JSON files (30 prompts)
-│   ├── annotations/         # Ground-truth JSONL annotation files
-│   └── human_eval/          # Teacher evaluation rubric
-├── docs/                    # Detailed documentation
-│   ├── metrics.md           # Full metric specifications
-│   ├── dataset.md           # Dataset composition and split design
-│   ├── model_adapters.md    # How to add a new video provider
-│   └── methodology.md       # End-to-end evaluation methodology
-├── scripts/                 # CLI entry points
-│   ├── validate_prompt.py
-│   ├── run_benchmark.py
-│   ├── evaluate_videos.py
-│   └── build_report.py
-├── src/eduboard_bench/      # Core evaluation library
-│   ├── evaluation/          # Per-dimension metric modules
-│   ├── generation/          # Video generation providers (legacy)
-│   │   └── providers/       # dummy, replicate, runway, kling, pika
-│   ├── generators/          # Real model adapters (Phase 1)
-│   │   ├── base_adapter.py  # ModelAdapter interface
-│   │   ├── cogvideox_adapter.py  # CogVideoX-2B
-│   │   └── ltx_video_adapter.py  # LTX-Video 2B
-│   ├── human_eval/          # Human evaluation protocol
-│   ├── mathematics/         # SymPy algebraic checker
-│   ├── media/               # Frame extraction and OCR
-│   ├── reporting/           # CSV and Markdown report generation
-│   └── utils/               # Text similarity and hashing utilities
-├── tests/                   # Unit test suite
-└── outputs/                 # Generated videos, frames, OCR, reports
+│   ├── prompts/             # maths.json (18), english.json (16), physics.json (16)
+│   ├── annotations/         # expected_steps.jsonl, expected_text.jsonl
+│   ├── human_labels.jsonl   # 10 self-annotated dummy videos (Phase 3)
+│   └── finetune/            # synthetic training videos + metadata.jsonl
+├── docs/
+│   ├── failure_modes.md     # Top-10 failure modes with root causes
+│   ├── metric_validation.md # Spearman ρ table (Phase 3)
+│   ├── finetuning_results.md# Before/after LoRA comparison (pending GPU run)
+│   ├── gpu_quickstart.md    # Colab/Kaggle setup
+│   └── decisions.md         # Architecture Decision Records
+├── outputs/
+│   ├── videos/              # Generated MP4s
+│   ├── frames/              # Extracted PNG frames
+│   ├── ocr/                 # Per-video OCR JSON
+│   ├── gifs/                # Side-by-side comparison GIFs
+│   └── reports/             # report.md, full_metrics.csv, results.json
+├── scripts/
+│   ├── run_benchmark.py          # Dummy / API generation
+│   ├── run_adapter_benchmark.py  # CogVideoX / LTX-Video generation
+│   ├── evaluate_videos.py        # Run all 5 metrics
+│   ├── make_report.py            # Report + GIF export
+│   ├── annotate.py               # Gradio human annotation UI
+│   ├── validate_metrics.py       # Spearman ρ vs human labels
+│   ├── validate_prompt.py        # Schema + distribution check
+│   ├── build_finetune_set.py     # Synthetic training data renderer
+│   ├── finetune_lora.py          # LoRA fine-tuning
+│   ├── compare_before_after.py   # Before/after Δ table
+│   └── bootstrap_results.py     # Recompute metrics from OCR cache
+└── src/eduboard_bench/
+    ├── evaluation/          # text_accuracy, temporal_consistency, etc.
+    ├── generators/          # CogVideoXAdapter, LTXVideoAdapter
+    ├── mathematics/         # SymPy algebraic equivalence checker
+    ├── media/               # Frame extraction, OCR pipeline
+    └── schemas.py           # PromptRecord with failure_mode_tags
 ```
 
 ---
 
-## Adding a video generation provider
+## Limitations
 
-Subclass `BaseVideoGenerator`, implement `generate()`, and register in `generation/registry.py`.
-Full guide: [`docs/model_adapters.md`](docs/model_adapters.md).
+1. **OCR noise.** `cv2.putText` renders equations without proper spacing.
+   Tesseract reads `2x+3=11` as `2x+3211`, making `text_accuracy` unreliable
+   for mathematical content. This is failure mode FM-1 in
+   [docs/failure_modes.md](docs/failure_modes.md). The synthetic training
+   dataset (`build_finetune_set.py`) uses PIL with explicit positioning to
+   fix this for fine-tuning inputs.
 
-Providers currently supported: `dummy` (offline), `replicate`.  
-Stubs ready for implementation: `runway`, `kling`, `pika`.
+2. **Small prompt set.** 50 prompts is too few for narrow CIs or strong
+   inter-subject comparisons. Bootstrap CIs on 3–5 observations are
+   illustrative only.
 
----
+3. **Single annotator.** Human labels (Phase 3, 10 videos) come from one
+   annotator. Inter-annotator agreement has not been measured. Correlations
+   with automated metrics should be treated as preliminary.
 
-## Human evaluation
+4. **Compute constraints.** CogVideoX-2B generation failed on the available
+   GPU due to a protobuf version mismatch (see
+   [fix](docs/gpu_quickstart.md#troubleshooting)). No real AI model videos
+   have been scored. All pipeline results use the dummy generator.
 
-The human evaluation protocol is defined in `src/eduboard_bench/human_eval/`. Teacher evaluators score videos on five dimensions (accuracy, clarity, teaching quality, logical progression, completeness) using a 1–5 scale. The rubric is in [`data/human_eval/rubric.md`](data/human_eval/rubric.md).
+5. **DummyJudge inflation.** The heuristic judge scores instruction-following
+   and stroke order near 100% because the dummy generator embeds step names
+   directly in video frames. These scores are meaningless for real model
+   evaluation. Use `--judge gemini` for real semantic evaluation.
 
-Inter-annotator agreement is measured with Cohen's kappa via `human_eval.agreement.cohen_kappa`.
+6. **English only.** No Devanagari video has been generated or OCR-evaluated.
+   The Noto Sans Devanagari font is downloaded and licensed (SIL OFL) but
+   the full multilingual pipeline is unverified.
 
----
-
-## Running the tests
-
-```bash
-pytest tests -v
-```
-
-All 30 prompts are validated in `tests/test_dataset.py`. Each evaluation module has its own test file.
+7. **LoRA fine-tuning unverified on GPU.** The fine-tuning script and config
+   are written for a T4/16GB GPU but have not been run end-to-end. The
+   before/after comparison table has placeholder values for the fine-tuned
+   model. Minimum VRAM: 16GB. 8GB is not sufficient for CogVideoX-2B LoRA.
 
 ---
 
 ## Citation
-
-If you use EduBoard-Bench in your research, please cite:
 
 ```bibtex
 @software{eduboard_bench_2026,
   title  = {EduBoard-Bench: An Open Benchmark for AI-Generated Educational Videos},
   year   = {2026},
   url    = {https://github.com/Adity-star/Eduboard-bench.git},
-  note   = {Version 1.0}
+  note   = {Version 1.0. Pipeline validated on dummy generator only.}
 }
 ```
 
@@ -229,38 +271,4 @@ If you use EduBoard-Bench in your research, please cite:
 
 ## License
 
-MIT
-
-
-
-Phase 6: Reporting + GIFs ⏱️ 3–4 hours
-
-make_report.py
-
-: generate 
-
-report.md
-
- with per-model, per-subject, per-language tables + CIs.
-
-Export side-by-side GIFs: 5 worst + 5 best per model, with OCR overlay vs expected text. Use imageio or PIL.
-
-Rewrite README: lead with results table + 2-3 GIFs, method summary, Limitations section (OCR noise, small prompt set, single annotator, compute constraints, dummy vs real clearly marked).
-
-Remove all unverified claims.
-
-Verification: Report generation runs on dummy results. GIF export tested. README passes "honest reporting" check.
-
-Phase 7: Scale Readiness (Light) ⏱️ 2–3 hours
-
-Add --shard i/n flag to split prompts for parallel runs.
-
-Write 
-
-scaling.md
-
-: SLURM batch script template, multi-GPU sharding, result aggregation.
-
-No actual cluster run required.
-
-Verification: Sharding logic tested locally (shard 0/3, 1/3, 2/3 produce disjoint subsets). Scaling doc complete. #
+MIT. Font assets: Noto Sans Devanagari — SIL Open Font License 1.1.
