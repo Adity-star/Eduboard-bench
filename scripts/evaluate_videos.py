@@ -14,8 +14,8 @@ from eduboard_bench.evaluation.temporal_consistency import (
 
 DEFAULT_PROMPT_FILES = [
     "data/prompts/maths.json",
-    # "data/prompts/science.jsonl",
-    # "data/prompts/english.jsonl",
+    "data/prompts/physics.jsonl",
+    "data/prompts/english.jsonl",
 ]
 
 

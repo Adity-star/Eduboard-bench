@@ -8,8 +8,8 @@ from eduboard_bench.prompts import load_prompt_files
 
 DEFAULT_PROMPT_FILES = [
     "data/prompts/maths.json",
-    # "data/prompts/science.json",
-    # "data/prompts/english.json",
+    "data/prompts/physics.json",
+    "data/prompts/english.json",
 ]
 
 

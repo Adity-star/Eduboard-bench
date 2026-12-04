@@ -64,19 +64,17 @@ print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.2f} GB")
 
 ```bash
 # Run all metrics on generated videos
-!python scripts/evaluate_videos.py \
-    --video-dir outputs/videos/cogvideox-2b \
-    --prompts data/prompts/mathematics.json \
-    --output outputs/results/cogvideox-2b_results.json
+python scripts/evaluate_videos.py \
+    --files data/prompts/mathematics.json \
+    --videos-dir outputs/videos/cogvideox-2b \
+    --reports-dir outputs/reports/cogvideox-2b
 ```
 
 ### 5. Generate Report
 
 ```bash
-# Create human-readable report with failure examples
-!python scripts/build_report.py \
-    --results outputs/results/cogvideox-2b_results.json \
-    --output outputs/reports/cogvideox-2b_report.md
+# Report is written automatically by evaluate_videos.py
+# Check outputs/reports/cogvideox-2b/summary.md
 ```
 
 ---
@@ -143,21 +141,21 @@ Expect ~5-8 minutes per video on T4 GPU.
 ### Compare Results
 
 ```bash
-# Evaluate both
-!python scripts/evaluate_videos.py \
-    --video-dir outputs/videos/cogvideox-2b \
-    --prompts data/prompts/mathematics.json \
-    --output outputs/results/cogvideox-2b.json
+# Evaluate CogVideoX outputs
+python scripts/evaluate_videos.py \
+    --files data/prompts/mathematics.json \
+    --videos-dir outputs/videos/cogvideox-2b \
+    --reports-dir outputs/reports/cogvideox-2b
 
-!python scripts/evaluate_videos.py \
-    --video-dir outputs/videos/ltx-video-2b \
-    --prompts data/prompts/mathematics.json \
-    --output outputs/results/ltx-video-2b.json
+# Evaluate LTX-Video outputs
+python scripts/evaluate_videos.py \
+    --files data/prompts/mathematics.json \
+    --videos-dir outputs/videos/ltx-video-2b \
+    --reports-dir outputs/reports/ltx-video-2b
 
-# Generate comparison report
-!python scripts/build_report.py \
-    --results outputs/results/cogvideox-2b.json outputs/results/ltx-video-2b.json \
-    --output outputs/reports/model_comparison.md
+# Reports land at:
+#   outputs/reports/cogvideox-2b/summary.md
+#   outputs/reports/ltx-video-2b/summary.md
 ```
 
 ---

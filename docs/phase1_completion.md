@@ -184,9 +184,15 @@ Installs:
 
 # 4. Check outputs
 !ls -lh outputs/videos/cogvideox-2b/
-!cat outputs/videos/cogvideox-2b/manifest.jsonl | head -n 1 | jq
+!cat outputs/videos/cogvideox-2b/manifest.jsonl | head -n 1 | python3 -c "import sys,json; print(json.dumps(json.loads(sys.stdin.read()), indent=2))"
 
-# 5. Test resume
+# 5. Evaluate metrics
+!python scripts/evaluate_videos.py \
+    --files data/prompts/mathematics.json \
+    --videos-dir outputs/videos/cogvideox-2b \
+    --reports-dir outputs/reports/cogvideox-2b
+
+# 6. Test resume
 !python scripts/run_adapter_benchmark.py \
     --model cogvideox-2b \
     --limit 3 \

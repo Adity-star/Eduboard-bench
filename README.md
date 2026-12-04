@@ -220,7 +220,7 @@ If you use EduBoard-Bench in your research, please cite:
 @software{eduboard_bench_2026,
   title  = {EduBoard-Bench: An Open Benchmark for AI-Generated Educational Videos},
   year   = {2026},
-  url    = {https://github.com/your-org/eduboard-bench},
+  url    = {https://github.com/Adity-star/Eduboard-bench.git},
   note   = {Version 1.0}
 }
 ```

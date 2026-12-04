@@ -34,9 +34,9 @@ ADAPTER_REGISTRY = {
 }
 
 DEFAULT_PROMPT_FILES = [
-    "data/prompts/mathematics.json",
+    "data/prompts/maths.json",
     "data/prompts/physics.json",
-    "data/prompts/english_language.json",
+    "data/prompts/english.json",
 ]
 
 
