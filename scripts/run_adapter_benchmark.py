@@ -124,6 +124,18 @@ def main() -> None:
         ),
     )
 
+    parser.add_argument(
+        "--shard",
+        default=None,
+        metavar="I/N",
+        help=(
+            "Run only shard I of N (0-indexed). "
+            "Example: --shard 0/3 runs the first third of prompts, "
+            "--shard 1/3 the second third, --shard 2/3 the last. "
+            "Combine with --resume for parallel multi-GPU runs."
+        ),
+    )
+
     args = parser.parse_args()
 
     # Check CUDA availability
@@ -158,6 +170,27 @@ def main() -> None:
 
     if args.limit is not None:
         records = records[:args.limit]
+
+    # Shard: slice this worker's portion of the prompt list
+    if args.shard is not None:
+        try:
+            i_str, n_str = args.shard.split("/")
+            shard_i, shard_n = int(i_str), int(n_str)
+            if not (0 <= shard_i < shard_n):
+                raise ValueError
+        except (ValueError, AttributeError):
+            logger.error(
+                f"Invalid --shard value '{args.shard}'. "
+                "Format: I/N where 0 <= I < N (e.g. --shard 0/3)."
+            )
+            sys.exit(1)
+        total = len(records)
+        # Assign records to shards by index modulo N (round-robin)
+        # This distributes evenly even when len(records) % N != 0
+        records = [r for idx, r in enumerate(records) if idx % shard_n == shard_i]
+        logger.info(
+            f"Shard {shard_i}/{shard_n}: processing {len(records)}/{total} prompts"
+        )
 
     if not records:
         logger.error("No prompts selected.")

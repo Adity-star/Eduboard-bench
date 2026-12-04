@@ -99,6 +99,16 @@ def main() -> None:
         help="Judge model name, e.g. gemini-2.5-flash.",
     )
 
+    parser.add_argument(
+        "--shard",
+        default=None,
+        metavar="I/N",
+        help=(
+            "Evaluate only shard I of N prompts (0-indexed, round-robin). "
+            "Example: --shard 1/4 evaluates every 4th prompt starting at index 1."
+        ),
+    )
+
     args = parser.parse_args()
 
     # Load prompts
@@ -113,6 +123,23 @@ def main() -> None:
     if args.prompt_ids:
         requested_ids = set(args.prompt_ids)
         records = [r for r in records if r.id in requested_ids]
+
+    # Shard: round-robin assignment so shards are balanced regardless of total count
+    if args.shard is not None:
+        try:
+            i_str, n_str = args.shard.split("/")
+            shard_i, shard_n = int(i_str), int(n_str)
+            if not (0 <= shard_i < shard_n):
+                raise ValueError
+        except (ValueError, AttributeError):
+            print(
+                f"Invalid --shard '{args.shard}'. Format: I/N where 0 <= I < N.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        total = len(records)
+        records = [r for idx, r in enumerate(records) if idx % shard_n == shard_i]
+        print(f"Shard {shard_i}/{shard_n}: evaluating {len(records)}/{total} prompts")
 
     if not records:
         print("No prompts selected.", file=sys.stderr)
