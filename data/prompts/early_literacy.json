@@ -1,0 +1,220 @@
+[
+  {
+    "id": "early_letter_a_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching a child how to write the uppercase letter A. Show stroke 1 as a diagonal line going down-left, stroke 2 as a diagonal line going down-right, and stroke 3 as a short horizontal crossbar in the middle. Number each stroke clearly.",
+    "expected_text": ["A", "Stroke 1", "Stroke 2", "Stroke 3"],
+    "expected_steps": [
+      "Draw stroke 1 diagonal down-left",
+      "Draw stroke 2 diagonal down-right",
+      "Draw stroke 3 horizontal crossbar",
+      "Label all three strokes"
+    ],
+    "expected_draw_order": ["stroke 1", "stroke 2", "stroke 3", "labels"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_stroke_order", "missing_stroke", "stroke_direction_error"]
+  },
+  {
+    "id": "early_letter_b_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching how to write the lowercase letter b. Show stroke 1 as a vertical line downward, then stroke 2 as a clockwise bump on the right starting at the midpoint. Number and label each stroke.",
+    "expected_text": ["b", "Stroke 1", "Stroke 2"],
+    "expected_steps": [
+      "Draw stroke 1 vertical line down",
+      "Draw stroke 2 clockwise bump on right",
+      "Number the strokes",
+      "Label the completed letter"
+    ],
+    "expected_draw_order": ["stroke 1", "stroke 2", "numbering", "letter label"],
+    "duration_seconds": 15,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_stroke_order", "b_d_confusion", "missing_stroke"]
+  },
+  {
+    "id": "early_numeral_3_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching how to write the numeral 3. Show two curved strokes: stroke 1 is a small curve from top-right to middle, stroke 2 is a larger curve from middle to bottom-right. Number each stroke and show the finished numeral.",
+    "expected_text": ["3", "Stroke 1", "Stroke 2"],
+    "expected_steps": [
+      "Draw stroke 1 upper curve",
+      "Draw stroke 2 lower curve",
+      "Show finished numeral 3",
+      "Label the strokes"
+    ],
+    "expected_draw_order": ["stroke 1", "stroke 2", "finished numeral", "labels"],
+    "duration_seconds": 15,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order"],
+    "failure_mode_tags": ["wrong_stroke_order", "numeral_orientation_error"]
+  },
+  {
+    "id": "early_numeral_5_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching how to write the numeral 5. Show stroke 1 as a short line going right, stroke 2 as a vertical line going down, stroke 3 as a curved bump to the right, and stroke 4 as a short line going right at the top. Number each stroke.",
+    "expected_text": ["5", "Stroke 1", "Stroke 2", "Stroke 3", "Stroke 4"],
+    "expected_steps": [
+      "Draw stroke 1 horizontal top line",
+      "Draw stroke 2 vertical line down",
+      "Draw stroke 3 curved bump right",
+      "Draw stroke 4 short cap at top",
+      "Label all strokes"
+    ],
+    "expected_draw_order": ["stroke 1", "stroke 2", "stroke 3", "stroke 4", "labels"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order"],
+    "failure_mode_tags": ["wrong_stroke_order", "missing_stroke", "numeral_orientation_error"]
+  },
+  {
+    "id": "early_word_cat_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching a child to write the word CAT in uppercase letters. Write each letter one at a time left to right, say the letter name, and sound it out: C says 'k', A says 'a', T says 't'. Then blend the sounds to read the word.",
+    "expected_text": ["C", "A", "T", "CAT", "k", "a", "t"],
+    "expected_steps": [
+      "Write C and say its sound k",
+      "Write A and say its sound a",
+      "Write T and say its sound t",
+      "Blend sounds to read CAT"
+    ],
+    "expected_draw_order": ["letter C", "letter A", "letter T", "blending", "word CAT"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_letter_order", "missing_phoneme_label", "letter_reversal"]
+  },
+  {
+    "id": "early_counting_1_to_5_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching counting from 1 to 5. For each number 1 through 5, write the numeral, draw that many dots in a row, and write the number word underneath. Present each number one at a time.",
+    "expected_text": ["1", "2", "3", "4", "5", "one", "two", "three", "four", "five"],
+    "expected_steps": [
+      "Write 1, draw 1 dot, write one",
+      "Write 2, draw 2 dots, write two",
+      "Write 3, draw 3 dots, write three",
+      "Write 4, draw 4 dots, write four",
+      "Write 5, draw 5 dots, write five"
+    ],
+    "expected_draw_order": ["numeral 1", "dot 1", "word one", "numeral 2", "dot 2", "word two", "numeral 3", "numeral 4", "numeral 5"],
+    "duration_seconds": 25,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_number_word", "wrong_dot_count", "out_of_sequence"]
+  },
+  {
+    "id": "early_addition_basic_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching simple addition: 2 + 3 = 5. First draw 2 apples, then draw 3 more apples, then count all 5 together. Write the number sentence 2 + 3 = 5 and label the plus sign and equals sign.",
+    "expected_text": ["2 + 3 = 5", "plus", "equals"],
+    "expected_steps": [
+      "Draw 2 apples",
+      "Draw 3 more apples",
+      "Count all apples together",
+      "Write 2 + 3 = 5",
+      "Label plus and equals signs"
+    ],
+    "expected_draw_order": ["2 apples", "3 apples", "counting", "number sentence", "labels"],
+    "expected_equations": ["2 + 3 = 5"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_visual_representation", "wrong_sum", "missing_equation"]
+  },
+  {
+    "id": "early_shapes_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching four basic 2D shapes for young learners: circle, square, triangle, and rectangle. Draw each shape clearly, write its name, and state how many sides it has.",
+    "expected_text": ["circle", "square", "triangle", "rectangle", "0 sides", "4 sides", "3 sides"],
+    "expected_steps": [
+      "Draw a circle and write its name and sides",
+      "Draw a square and write its name and sides",
+      "Draw a triangle and write its name and sides",
+      "Draw a rectangle and write its name and sides"
+    ],
+    "expected_draw_order": ["circle", "circle label", "square", "square label", "triangle", "triangle label", "rectangle", "rectangle label"],
+    "duration_seconds": 25,
+    "difficulty": "foundational",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_side_count", "wrong_shape_name", "shape_drawn_incorrectly"]
+  },
+  {
+    "id": "early_uppercase_vowels_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching the five uppercase vowels: A, E, I, O, U. Write each letter in large clear print, give a keyword with a picture clue (Apple, Egg, Igloo, Orange, Umbrella), and underline that the vowels are special letters.",
+    "expected_text": ["A", "E", "I", "O", "U", "Apple", "Egg", "Igloo", "Orange", "Umbrella", "vowels"],
+    "expected_steps": [
+      "Write A and keyword Apple",
+      "Write E and keyword Egg",
+      "Write I and keyword Igloo",
+      "Write O and keyword Orange",
+      "Write U and keyword Umbrella",
+      "Label all five as vowels"
+    ],
+    "expected_draw_order": ["A", "Apple", "E", "Egg", "I", "Igloo", "O", "Orange", "U", "Umbrella", "vowels label"],
+    "duration_seconds": 30,
+    "difficulty": "foundational",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_keyword", "wrong_vowel_order", "consonant_included"]
+  },
+  {
+    "id": "early_subtraction_basic_001",
+    "subject": "mathematics",
+    "grade": "class_2",
+    "prompt": "Draw a whiteboard teaching simple subtraction: 5 - 2 = 3. Draw 5 stars, cross out 2 of them, count the remaining 3, and write the number sentence 5 - 2 = 3. Label the minus sign.",
+    "expected_text": ["5 - 2 = 3", "minus"],
+    "expected_steps": [
+      "Draw 5 stars",
+      "Cross out 2 stars",
+      "Count remaining 3 stars",
+      "Write 5 - 2 = 3",
+      "Label minus sign"
+    ],
+    "expected_draw_order": ["5 stars", "cross out 2", "count remaining", "number sentence", "minus label"],
+    "expected_equations": ["5 - 2 = 3"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_visual_cross_out", "wrong_difference", "missing_equation"]
+  }
+]

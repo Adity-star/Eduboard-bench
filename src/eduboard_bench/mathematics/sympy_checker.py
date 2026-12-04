@@ -8,9 +8,12 @@ Callers should treat ``False`` as "unknown" and fall back to text similarity.
 
 import re
 
-# SymPy is listed as a core dependency in pyproject.toml.
-# The import is at module level so import errors surface immediately.
-import sympy
+try:
+    import sympy
+    _SYMPY_AVAILABLE = True
+except ImportError:  # pragma: no cover
+    sympy = None  # type: ignore[assignment]
+    _SYMPY_AVAILABLE = False
 
 
 _IMPLICIT_MUL = re.compile(r"(\d)([a-zA-Z])")
@@ -69,6 +72,9 @@ def check_algebraic_equivalence(candidate: str, reference: str) -> bool:
         if not c_str or not r_str:
             return False
 
+        if not _SYMPY_AVAILABLE:
+            return False
+
         c_expr = _parse(c_str)
         r_expr = _parse(r_str)
 
@@ -88,7 +94,8 @@ def check_algebraic_equivalence(candidate: str, reference: str) -> bool:
 
 def _parse(text: str):
     """Parse *text* with SymPy; return ``None`` on failure."""
-
+    if not _SYMPY_AVAILABLE:
+        return None
     try:
         # sympify with evaluate=False preserves structure for Eq objects
         result = sympy.sympify(text, evaluate=True)
@@ -99,7 +106,8 @@ def _parse(text: str):
 
 def _equivalent(a, b) -> bool:
     """Check symbolic equivalence between two SymPy expressions."""
-
+    if not _SYMPY_AVAILABLE or a is None or b is None:
+        return False
     try:
         # Both are Eq objects (equations)
         if isinstance(a, sympy.Eq) and isinstance(b, sympy.Eq):

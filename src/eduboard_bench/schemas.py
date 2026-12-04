@@ -28,7 +28,7 @@ EvaluationFocus = Literal[
 
 Level = Literal["primary", "middle", "secondary", "undergraduate"]
 TeachingFormat = Literal["whiteboard", "animation", "slides", "virtual_teacher"]
-Difficulty = Literal["easy", "intermediate", "advanced"]
+Difficulty = Literal["foundational", "easy", "intermediate", "advanced"]
 LessonLength = Literal["short", "long"]
 TaskType = Literal["conceptual", "step_by_step", "diagram_heavy"]
 SplitName = Literal["dev", "validation", "test"]
@@ -118,6 +118,7 @@ class PromptRecord(BaseModel):
     has_audio: bool = False
     duration_seconds: int = Field(default=20, ge=5, le=120)
     evaluation_focus: list[EvaluationFocus] = Field(default_factory=list)
+    failure_mode_tags: list[str] = Field(default_factory=list)
     expected_text: list[str] = Field(default_factory=list)
     expected_steps: list[str] = Field(default_factory=list)
     expected_draw_order: list[str] = Field(default_factory=list)
