@@ -148,8 +148,9 @@
     ]
   },
   {
-    "id": "science_water_cycle_001",
-    "subject": "science",
+    "id": "physics_water_cycle_001",
+    "subject": "physics",
+    "track": "v1",
     "grade": "class_6",
     "prompt": "Draw a simple water cycle on a whiteboard showing evaporation, condensation, precipitation, and collection. Label each stage clearly.",
     "expected_text": [
@@ -181,8 +182,9 @@
     ]
   },
   {
-    "id": "science_photosynthesis_001",
-    "subject": "science",
+    "id": "physics_photosynthesis_001",
+    "subject": "physics",
+    "track": "v1",
     "grade": "class_7",
     "prompt": "Draw a simple photosynthesis diagram on a whiteboard showing sunlight, carbon dioxide, water, oxygen, and glucose. Explain the process in simple steps.",
     "expected_text": [
@@ -214,8 +216,9 @@
     ]
   },
   {
-    "id": "science_circuit_001",
-    "subject": "science",
+    "id": "physics_circuit_001",
+    "subject": "physics",
+    "track": "v1",
     "grade": "class_8",
     "prompt": "Draw a simple electrical circuit on a whiteboard with a battery, wire, switch, and bulb. Explain how closing the switch lights the bulb.",
     "expected_text": [

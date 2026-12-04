@@ -1,0 +1,31 @@
+judges:
+  dummy:
+    description: "Offline heuristic judge. No API key required. For pipeline testing only."
+    model: null
+    env_key: null
+  gemini:
+    description: "Google Gemini LLM judge. Requires GEMINI_API_KEY."
+    model: "gemini-2.5-flash"
+    env_key: "GEMINI_API_KEY"
+
+generators:
+  dummy:
+    description: "Offline synthetic whiteboard video generator. No API key required."
+    model: "dummy-whiteboard-v1"
+    env_key: null
+  replicate:
+    description: "Replicate-hosted video generation models."
+    model: "stability-ai/stable-video-diffusion"
+    env_key: "REPLICATE_API_TOKEN"
+  runway:
+    description: "Runway Gen-2/Gen-3 video generation. Requires RUNWAY_API_KEY."
+    model: "gen3a_turbo"
+    env_key: "RUNWAY_API_KEY"
+  kling:
+    description: "Kling AI video generation. Requires KLING_API_KEY."
+    model: "kling-v1"
+    env_key: "KLING_API_KEY"
+  pika:
+    description: "Pika Labs video generation. Requires PIKA_API_KEY."
+    model: "pika-1.0"
+    env_key: "PIKA_API_KEY"

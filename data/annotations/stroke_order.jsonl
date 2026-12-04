@@ -1,0 +1,30 @@
+{"prompt_id": "math_linear_equation_001", "draw_order": ["equation", "balance scale", "subtraction step", "division step", "solution"]}
+{"prompt_id": "math_fraction_addition_001", "draw_order": ["question", "fraction bars", "common denominator", "addition", "answer"]}
+{"prompt_id": "math_triangle_angles_001", "draw_order": ["triangle", "angle labels", "rule", "example"]}
+{"prompt_id": "math_percentage_001", "draw_order": ["question", "percentage conversion", "multiplication", "answer"]}
+{"prompt_id": "math_area_rectangle_001", "draw_order": ["rectangle", "labels", "formula", "calculation"]}
+{"prompt_id": "math_quadratic_formula_001", "draw_order": ["standard form", "formula", "example equation", "substitution", "roots"]}
+{"prompt_id": "math_pythagoras_001", "draw_order": ["triangle", "labels", "theorem", "substitution", "verification"]}
+{"prompt_id": "math_probability_001", "draw_order": ["formula", "coin example", "die example", "range note"]}
+{"prompt_id": "math_simultaneous_equations_001", "draw_order": ["equation 1", "equation 2", "addition step", "x solution", "y solution"]}
+{"prompt_id": "math_indices_001", "draw_order": ["multiplication law", "example 1", "division law", "example 2", "power law", "example 3"]}
+{"prompt_id": "math_ratio_proportion_001", "draw_order": ["ratio", "total parts", "one part", "first share", "second share", "check"]}
+{"prompt_id": "math_circle_geometry_001", "draw_order": ["circle", "radius label", "diameter label", "circumference formula", "area formula", "substitution"]}
+{"prompt_id": "phys_force_motion_001", "draw_order": ["heading", "push diagram", "pull diagram", "motion explanation"]}
+{"prompt_id": "phys_speed_velocity_001", "draw_order": ["speed formula", "example", "velocity definition", "comparison"]}
+{"prompt_id": "phys_density_001", "draw_order": ["formula", "units", "example", "calculation"]}
+{"prompt_id": "phys_pressure_001", "draw_order": ["formula", "unit", "knife diagram", "explanation"]}
+{"prompt_id": "phys_newtons_second_law_001", "draw_order": ["law statement", "formula", "values", "calculation", "answer"]}
+{"prompt_id": "phys_ohms_law_001", "draw_order": ["law formula", "variable definitions", "circuit diagram", "substitution", "answer"]}
+{"prompt_id": "phys_waves_001", "draw_order": ["wave diagram", "amplitude label", "wavelength label", "frequency definition", "speed formula"]}
+{"prompt_id": "phys_optics_reflection_001", "draw_order": ["mirror", "normal", "incident ray", "angle of incidence", "reflected ray", "angle of reflection", "law statement"]}
+{"prompt_id": "phys_electric_circuit_001", "draw_order": ["battery", "wires", "switch", "bulb", "labels", "current flow"]}
+{"prompt_id": "phys_kinematics_001", "draw_order": ["acceleration definition", "first integration", "second integration", "third equation"]}
+{"prompt_id": "english_sentence_structure_001", "draw_order": ["sentence", "subject underline", "verb underline", "object underline", "labels"]}
+{"prompt_id": "english_tenses_001", "draw_order": ["base verb", "past tense", "present tense", "future tense", "comparison"]}
+{"prompt_id": "english_punctuation_001", "draw_order": ["full stop", "full stop example", "comma", "comma example", "question mark", "exclamation mark"]}
+{"prompt_id": "english_parts_of_speech_001", "draw_order": ["noun", "pronoun", "verb", "adjective", "adverb", "preposition", "conjunction", "interjection"]}
+{"prompt_id": "english_active_passive_voice_001", "draw_order": ["active sentence", "labels", "transformation arrow", "passive sentence", "comparison"]}
+{"prompt_id": "english_figurative_language_001", "draw_order": ["simile definition", "simile examples", "metaphor definition", "metaphor examples", "comparison"]}
+{"prompt_id": "english_paragraph_structure_001", "draw_order": ["PEEL acronym", "Point", "Evidence", "Explain", "Link"]}
+{"prompt_id": "english_academic_writing_001", "draw_order": ["three-part structure", "introduction", "thesis", "body paragraphs", "evidence-analysis", "conclusion"]}

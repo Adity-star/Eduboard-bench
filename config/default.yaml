@@ -4,9 +4,9 @@ project:
 
 benchmark:
   prompt_files:
-    - data/prompts/math.jsonl
-    - data/prompts/science.jsonl
-    - data/prompts/english.jsonl
+    - data/prompts/mathematics.json
+    - data/prompts/physics.json
+    - data/prompts/english_language.json
   max_prompts: 50
   output_dir: outputs
 

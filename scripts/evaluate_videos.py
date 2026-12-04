@@ -230,11 +230,11 @@ def main() -> None:
     )
     print(
         f"Average instruction following: "
-        f"{average_instruction_following:.2%}/100"
+        f"{average_instruction_following:.1f}"
     )
     print(
         f"Average stroke order: "
-        f"{average_stroke_order:.2%}/100"
+        f"{average_stroke_order:.1f}"
     )
 
 

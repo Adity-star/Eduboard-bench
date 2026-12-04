@@ -1,9 +1,17 @@
 from .base import BaseVideoGenerator
 from .providers.dummy import DummyVideoGenerator
+from .providers.kling import KlingVideoGenerator
+from .providers.pika import PikaVideoGenerator
+from .providers.replicate import ReplicateVideoGenerator
+from .providers.runway import RunwayVideoGenerator
 
 
 GENERATORS: dict[str, type[BaseVideoGenerator]] = {
     "dummy": DummyVideoGenerator,
+    "kling": KlingVideoGenerator,
+    "pika": PikaVideoGenerator,
+    "replicate": ReplicateVideoGenerator,
+    "runway": RunwayVideoGenerator,
 }
 
 

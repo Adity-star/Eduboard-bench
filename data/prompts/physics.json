@@ -1,0 +1,215 @@
+[
+  {
+    "id": "phys_force_motion_001",
+    "subject": "physics",
+    "grade": "class_5",
+    "prompt": "Draw a whiteboard explaining the basic idea of force and motion for primary school students. Show that a push or pull can make an object move, speed up, slow down, or change direction. Use simple labelled diagrams.",
+    "expected_text": ["Force", "Push", "Pull", "Motion"],
+    "expected_steps": [
+      "Write the word Force",
+      "Draw a push diagram",
+      "Draw a pull diagram",
+      "Explain how force changes motion"
+    ],
+    "expected_draw_order": ["heading", "push diagram", "pull diagram", "motion explanation"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness"]
+  },
+  {
+    "id": "phys_speed_velocity_001",
+    "subject": "physics",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard explaining the difference between speed and velocity. Write the formula for speed as distance divided by time, give a worked example, and explain why velocity also requires a direction.",
+    "expected_text": ["speed = distance / time", "velocity has direction", "m/s"],
+    "expected_steps": [
+      "Write the speed formula",
+      "Give a numerical example",
+      "Define velocity",
+      "Contrast speed and velocity"
+    ],
+    "expected_equations": ["speed = distance / time", "v = d / t"],
+    "expected_draw_order": ["speed formula", "example", "velocity definition", "comparison"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"]
+  },
+  {
+    "id": "phys_density_001",
+    "subject": "physics",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard explaining density. Write the formula density equals mass divided by volume, explain the SI units, and use a worked example with a block of steel to calculate its density.",
+    "expected_text": ["density = mass / volume", "kg/m^3", "g/cm^3"],
+    "expected_steps": [
+      "Write the density formula",
+      "State the SI unit",
+      "Give a worked example",
+      "Show the calculation"
+    ],
+    "expected_equations": ["density = mass / volume", "rho = m / V"],
+    "expected_draw_order": ["formula", "units", "example", "calculation"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"]
+  },
+  {
+    "id": "phys_pressure_001",
+    "subject": "physics",
+    "grade": "class_8",
+    "prompt": "Draw a whiteboard explaining pressure in fluids. Write the formula pressure equals force divided by area, give the unit Pascals, and show why a sharp knife cuts better than a blunt one using the formula.",
+    "expected_text": ["pressure = force / area", "Pascal", "Pa", "N/m^2"],
+    "expected_steps": [
+      "Write the pressure formula",
+      "State the unit Pascal",
+      "Draw sharp and blunt knife",
+      "Explain the pressure difference"
+    ],
+    "expected_equations": ["P = F / A"],
+    "expected_draw_order": ["formula", "unit", "knife diagram", "explanation"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness"]
+  },
+  {
+    "id": "phys_newtons_second_law_001",
+    "subject": "physics",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard teaching Newton's Second Law of Motion. Write the formula F equals ma, explain each variable, give a worked example with a 5 kg object accelerating at 3 m/s squared, and find the net force.",
+    "expected_text": ["F = ma", "F = 5 x 3", "F = 15 N"],
+    "expected_steps": [
+      "State Newton's Second Law",
+      "Write F = ma",
+      "Identify mass = 5 kg, acceleration = 3 m/s^2",
+      "Calculate F = 15 N"
+    ],
+    "expected_equations": ["F = m * a", "F = 5 * 3", "F = 15"],
+    "expected_draw_order": ["law statement", "formula", "values", "calculation", "answer"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "stroke_order"]
+  },
+  {
+    "id": "phys_ohms_law_001",
+    "subject": "physics",
+    "grade": "class_10",
+    "prompt": "Draw a whiteboard teaching Ohm's Law. Write V equals IR, label each variable, draw a simple circuit diagram with a battery and resistor, and calculate the current when voltage is 12 V and resistance is 4 ohms.",
+    "expected_text": ["V = IR", "V = 12 V", "R = 4 ohm", "I = 3 A"],
+    "expected_steps": [
+      "Write Ohm's Law V = IR",
+      "Define V, I, R with units",
+      "Draw a circuit diagram",
+      "Substitute V = 12, R = 4",
+      "Calculate I = 3 A"
+    ],
+    "expected_equations": ["V = I * R", "I = V / R", "I = 12 / 4", "I = 3"],
+    "expected_draw_order": ["law formula", "variable definitions", "circuit diagram", "substitution", "answer"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness", "stroke_order"]
+  },
+  {
+    "id": "phys_waves_001",
+    "subject": "physics",
+    "grade": "class_10",
+    "prompt": "Draw a whiteboard explaining wave properties: amplitude, wavelength, frequency, and the wave speed formula. Draw a labelled transverse wave and write the relationship v equals f lambda.",
+    "expected_text": ["amplitude", "wavelength", "frequency", "v = f x lambda"],
+    "expected_steps": [
+      "Draw a transverse wave",
+      "Label amplitude",
+      "Label wavelength",
+      "Define frequency",
+      "Write v = f lambda"
+    ],
+    "expected_draw_order": ["wave diagram", "amplitude label", "wavelength label", "frequency definition", "speed formula"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "subject_correctness"]
+  },
+  {
+    "id": "phys_optics_reflection_001",
+    "subject": "physics",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard explaining the law of reflection. Draw a flat mirror, an incident ray, a normal line, and a reflected ray. Label the angle of incidence and angle of reflection, and state that they are equal.",
+    "expected_text": ["angle of incidence", "angle of reflection", "normal", "angle of incidence = angle of reflection"],
+    "expected_steps": [
+      "Draw a flat mirror",
+      "Draw the normal line",
+      "Draw an incident ray",
+      "Label the angle of incidence",
+      "Draw the reflected ray",
+      "Label the angle of reflection",
+      "State the law of reflection"
+    ],
+    "expected_draw_order": ["mirror", "normal", "incident ray", "angle of incidence", "reflected ray", "angle of reflection", "law statement"],
+    "duration_seconds": 30,
+    "difficulty": "easy",
+    "task_type": "diagram_heavy",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"]
+  },
+  {
+    "id": "phys_electric_circuit_001",
+    "subject": "physics",
+    "grade": "class_8",
+    "prompt": "Draw a simple electrical circuit on a whiteboard with a battery, connecting wires, a switch, and a bulb. Label each component, explain how closing the switch completes the circuit, and show current flowing.",
+    "expected_text": ["Battery", "Switch", "Bulb", "Closed circuit", "Current"],
+    "expected_steps": [
+      "Draw a battery",
+      "Draw connecting wires",
+      "Draw a switch",
+      "Draw a bulb",
+      "Label all components",
+      "Explain current flow when switch is closed"
+    ],
+    "expected_draw_order": ["battery", "wires", "switch", "bulb", "labels", "current flow"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "diagram_heavy",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"]
+  },
+  {
+    "id": "phys_kinematics_001",
+    "subject": "physics",
+    "grade": "undergraduate",
+    "prompt": "Draw a whiteboard deriving the kinematic equations for constant acceleration from first principles. Start from the definition of acceleration, integrate to find velocity as a function of time, and integrate again to find displacement. Write all three SUVAT equations.",
+    "expected_text": ["v = u + at", "s = ut + 1/2 at^2", "v^2 = u^2 + 2as"],
+    "expected_steps": [
+      "Define acceleration as dv/dt",
+      "Integrate to get v = u + at",
+      "Integrate velocity to get s = ut + 1/2 at^2",
+      "Derive v^2 = u^2 + 2as by eliminating t"
+    ],
+    "expected_equations": ["a = dv/dt", "v = u + a*t", "s = u*t + 0.5*a*t**2", "v**2 = u**2 + 2*a*s"],
+    "expected_draw_order": ["acceleration definition", "first integration", "second integration", "third equation"],
+    "duration_seconds": 40,
+    "difficulty": "advanced",
+    "task_type": "step_by_step",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "teaching_sequence"]
+  }
+]

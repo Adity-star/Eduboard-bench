@@ -1,0 +1,174 @@
+[
+  {
+    "id": "english_sentence_structure_001",
+    "subject": "english",
+    "grade": "class_5",
+    "prompt": "Draw a whiteboard explaining subject, verb, and object using the sentence: The dog chased the ball. Underline each part and label it clearly.",
+    "expected_text": ["The dog chased the ball", "Subject", "Verb", "Object"],
+    "expected_steps": [
+      "Write the example sentence",
+      "Underline the subject",
+      "Underline the verb",
+      "Underline the object",
+      "Label each part"
+    ],
+    "expected_draw_order": ["sentence", "subject underline", "verb underline", "object underline", "labels"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+  },
+  {
+    "id": "english_tenses_001",
+    "subject": "english",
+    "grade": "class_6",
+    "prompt": "Draw a whiteboard explaining the difference between past, present, and future tense using the verb play. Write one clear example sentence for each tense and label each one.",
+    "expected_text": ["Past: played", "Present: play", "Future: will play"],
+    "expected_steps": [
+      "Write the base verb",
+      "Write and label past tense",
+      "Write and label present tense",
+      "Write and label future tense",
+      "Compare examples"
+    ],
+    "expected_draw_order": ["base verb", "past tense", "present tense", "future tense", "comparison"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+  },
+  {
+    "id": "english_punctuation_001",
+    "subject": "english",
+    "grade": "class_5",
+    "prompt": "Draw a whiteboard teaching basic punctuation marks: full stop, comma, question mark, and exclamation mark. Show each symbol, name it, and give one example sentence demonstrating its correct use.",
+    "expected_text": ["full stop", "comma", "question mark", "exclamation mark"],
+    "expected_steps": [
+      "Show and name the full stop",
+      "Give example sentence with full stop",
+      "Show and name the comma",
+      "Give example sentence with comma",
+      "Show question mark and example",
+      "Show exclamation mark and example"
+    ],
+    "expected_draw_order": ["full stop", "full stop example", "comma", "comma example", "question mark", "exclamation mark"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+  },
+  {
+    "id": "english_parts_of_speech_001",
+    "subject": "english",
+    "grade": "class_6",
+    "prompt": "Draw a whiteboard explaining the eight parts of speech in English: noun, pronoun, verb, adjective, adverb, preposition, conjunction, and interjection. Give one clear example word for each.",
+    "expected_text": ["Noun", "Pronoun", "Verb", "Adjective", "Adverb", "Preposition", "Conjunction", "Interjection"],
+    "expected_steps": [
+      "Write noun with example",
+      "Write pronoun with example",
+      "Write verb with example",
+      "Write adjective with example",
+      "Write adverb with example",
+      "Write preposition with example",
+      "Write conjunction with example",
+      "Write interjection with example"
+    ],
+    "expected_draw_order": ["noun", "pronoun", "verb", "adjective", "adverb", "preposition", "conjunction", "interjection"],
+    "duration_seconds": 30,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+  },
+  {
+    "id": "english_active_passive_voice_001",
+    "subject": "english",
+    "grade": "class_8",
+    "prompt": "Draw a whiteboard explaining active and passive voice. Show how to convert the sentence 'The cat ate the fish' from active to passive voice. Explain the grammatical structure of each and when to use passive voice in writing.",
+    "expected_text": ["Active voice", "Passive voice", "The cat ate the fish", "The fish was eaten by the cat"],
+    "expected_steps": [
+      "Write the active sentence",
+      "Label subject, verb, object",
+      "Explain the passive transformation",
+      "Write the passive sentence",
+      "Compare the two structures"
+    ],
+    "expected_draw_order": ["active sentence", "labels", "transformation arrow", "passive sentence", "comparison"],
+    "duration_seconds": 25,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+  },
+  {
+    "id": "english_figurative_language_001",
+    "subject": "english",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard explaining simile and metaphor. Define each one clearly, write two examples of simile and two examples of metaphor, and explain how to identify the difference between them.",
+    "expected_text": ["Simile", "Metaphor", "like or as", "is or was"],
+    "expected_steps": [
+      "Define simile with examples",
+      "Show simile uses like or as",
+      "Define metaphor with examples",
+      "Show metaphor uses is or was",
+      "Explain the key difference"
+    ],
+    "expected_draw_order": ["simile definition", "simile examples", "metaphor definition", "metaphor examples", "comparison"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+  },
+  {
+    "id": "english_paragraph_structure_001",
+    "subject": "english",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard explaining the PEEL paragraph structure for academic writing. Define Point, Evidence, Explain, and Link, and show how each element builds a coherent paragraph with an example topic sentence about climate change.",
+    "expected_text": ["Point", "Evidence", "Explain", "Link", "PEEL"],
+    "expected_steps": [
+      "Write the PEEL acronym",
+      "Explain Point with example topic sentence",
+      "Explain Evidence",
+      "Explain the Explain element",
+      "Explain Link back to essay question"
+    ],
+    "expected_draw_order": ["PEEL acronym", "Point", "Evidence", "Explain", "Link"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence"]
+  },
+  {
+    "id": "english_academic_writing_001",
+    "subject": "english",
+    "grade": "undergraduate",
+    "prompt": "Draw a whiteboard explaining the structure of an academic essay at undergraduate level. Show the three main sections: introduction, body paragraphs, and conclusion. Explain the function of a thesis statement, the structure of body paragraphs using evidence-analysis, and how the conclusion avoids introducing new ideas.",
+    "expected_text": ["Introduction", "Body paragraphs", "Conclusion", "Thesis statement", "Evidence", "Analysis"],
+    "expected_steps": [
+      "Draw the three-part essay structure",
+      "Explain the introduction and thesis statement",
+      "Explain body paragraph structure",
+      "Explain the evidence-analysis cycle",
+      "Explain conclusion rules"
+    ],
+    "expected_draw_order": ["three-part structure", "introduction", "thesis", "body paragraphs", "evidence-analysis", "conclusion"],
+    "duration_seconds": 35,
+    "difficulty": "advanced",
+    "task_type": "conceptual",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence", "pedagogical_clarity"]
+  }
+]

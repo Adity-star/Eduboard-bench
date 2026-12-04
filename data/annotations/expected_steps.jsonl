@@ -1,0 +1,30 @@
+{"prompt_id": "math_linear_equation_001", "steps": ["Write the equation", "Draw a balance scale", "Subtract 3 from both sides", "Write 2x = 8", "Divide both sides by 2", "Write x = 4"]}
+{"prompt_id": "math_fraction_addition_001", "steps": ["Write the question", "Draw two fraction bars", "Find the common denominator 6", "Convert to sixths", "Add the fractions", "Write the final answer 5/6"]}
+{"prompt_id": "math_triangle_angles_001", "steps": ["Draw a triangle", "Label angles A, B, and C", "Write the angle-sum rule", "Give a numerical example"]}
+{"prompt_id": "math_percentage_001", "steps": ["Write the question", "Convert percentage to decimal", "Multiply 0.2 by 250", "Write the answer 50"]}
+{"prompt_id": "math_area_rectangle_001", "steps": ["Draw a rectangle", "Label length 8 cm and width 5 cm", "Write the area formula", "Substitute values and calculate"]}
+{"prompt_id": "math_quadratic_formula_001", "steps": ["Write the standard quadratic form", "State the quadratic formula", "Write the example equation", "Identify a, b, c", "Substitute into formula", "Simplify to find both roots"]}
+{"prompt_id": "math_pythagoras_001", "steps": ["Draw a right-angled triangle", "Label sides a, b, hypotenuse c", "Write the Pythagorean theorem", "Substitute 3, 4, 5", "Show 9 + 16 = 25"]}
+{"prompt_id": "math_probability_001", "steps": ["Write the probability formula", "Draw a coin and explain P(heads)", "Draw a die and explain P(6)", "State the range 0 to 1"]}
+{"prompt_id": "math_simultaneous_equations_001", "steps": ["Write both equations", "Add equations to eliminate y", "Solve for x", "Substitute back to find y", "State the solution"]}
+{"prompt_id": "math_indices_001", "steps": ["State the multiplication law", "Give a numerical example", "State the division law", "Give a numerical example", "State the power of a power law", "Give a numerical example"]}
+{"prompt_id": "math_ratio_proportion_001", "steps": ["Write the ratio 3 to 2", "Find the total number of parts", "Calculate the value of one part", "Find each share", "Check total equals 20"]}
+{"prompt_id": "math_circle_geometry_001", "steps": ["Draw a circle and label radius r", "Label the diameter", "Write the circumference formula", "Write the area formula", "Substitute r = 5", "State C = 10 pi and A = 25 pi"]}
+{"prompt_id": "phys_force_motion_001", "steps": ["Write the word Force", "Draw a push diagram", "Draw a pull diagram", "Explain how force changes motion"]}
+{"prompt_id": "phys_speed_velocity_001", "steps": ["Write the speed formula", "Give a numerical example", "Define velocity", "Contrast speed and velocity"]}
+{"prompt_id": "phys_density_001", "steps": ["Write the density formula", "State the SI unit", "Give a worked example", "Show the calculation"]}
+{"prompt_id": "phys_pressure_001", "steps": ["Write the pressure formula", "State the unit Pascal", "Draw sharp and blunt knife", "Explain the pressure difference"]}
+{"prompt_id": "phys_newtons_second_law_001", "steps": ["State Newton's Second Law", "Write F = ma", "Identify mass = 5 kg, acceleration = 3 m/s^2", "Calculate F = 15 N"]}
+{"prompt_id": "phys_ohms_law_001", "steps": ["Write Ohm's Law V = IR", "Define V, I, R with units", "Draw a circuit diagram", "Substitute V = 12, R = 4", "Calculate I = 3 A"]}
+{"prompt_id": "phys_waves_001", "steps": ["Draw a transverse wave", "Label amplitude", "Label wavelength", "Define frequency", "Write v = f lambda"]}
+{"prompt_id": "phys_optics_reflection_001", "steps": ["Draw a flat mirror", "Draw the normal line", "Draw an incident ray", "Label the angle of incidence", "Draw the reflected ray", "Label the angle of reflection", "State the law of reflection"]}
+{"prompt_id": "phys_electric_circuit_001", "steps": ["Draw a battery", "Draw connecting wires", "Draw a switch", "Draw a bulb", "Label all components", "Explain current flow when switch is closed"]}
+{"prompt_id": "phys_kinematics_001", "steps": ["Define acceleration as dv/dt", "Integrate to get v = u + at", "Integrate velocity to get s = ut + 1/2 at^2", "Derive v^2 = u^2 + 2as by eliminating t"]}
+{"prompt_id": "english_sentence_structure_001", "steps": ["Write the example sentence", "Underline the subject", "Underline the verb", "Underline the object", "Label each part"]}
+{"prompt_id": "english_tenses_001", "steps": ["Write the base verb", "Write and label past tense", "Write and label present tense", "Write and label future tense", "Compare examples"]}
+{"prompt_id": "english_punctuation_001", "steps": ["Show and name the full stop", "Give example sentence with full stop", "Show and name the comma", "Give example sentence with comma", "Show question mark and example", "Show exclamation mark and example"]}
+{"prompt_id": "english_parts_of_speech_001", "steps": ["Write noun with example", "Write pronoun with example", "Write verb with example", "Write adjective with example", "Write adverb with example", "Write preposition with example", "Write conjunction with example", "Write interjection with example"]}
+{"prompt_id": "english_active_passive_voice_001", "steps": ["Write the active sentence", "Label subject, verb, object", "Explain the passive transformation", "Write the passive sentence", "Compare the two structures"]}
+{"prompt_id": "english_figurative_language_001", "steps": ["Define simile with examples", "Show simile uses like or as", "Define metaphor with examples", "Show metaphor uses is or was", "Explain the key difference"]}
+{"prompt_id": "english_paragraph_structure_001", "steps": ["Write the PEEL acronym", "Explain Point with example topic sentence", "Explain Evidence", "Explain the Explain element", "Explain Link back to essay question"]}
+{"prompt_id": "english_academic_writing_001", "steps": ["Draw the three-part essay structure", "Explain the introduction and thesis statement", "Explain body paragraph structure", "Explain the evidence-analysis cycle", "Explain conclusion rules"]}

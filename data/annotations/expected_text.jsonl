@@ -1,0 +1,30 @@
+{"prompt_id": "math_linear_equation_001", "expected_text": ["2x + 3 = 11", "2x = 8", "x = 4"]}
+{"prompt_id": "math_fraction_addition_001", "expected_text": ["1/2 + 1/3", "3/6 + 2/6", "5/6"]}
+{"prompt_id": "math_triangle_angles_001", "expected_text": ["A + B + C = 180", "Triangle", "180 degrees"]}
+{"prompt_id": "math_percentage_001", "expected_text": ["20% of 250", "20% = 0.2", "0.2 x 250 = 50"]}
+{"prompt_id": "math_area_rectangle_001", "expected_text": ["Area = length x width", "Area = 8 x 5", "Area = 40 cm"]}
+{"prompt_id": "math_quadratic_formula_001", "expected_text": ["ax^2 + bx + c = 0", "x = (-b +/- sqrt(b^2 - 4ac)) / 2a", "x = 2", "x = 3"]}
+{"prompt_id": "math_pythagoras_001", "expected_text": ["a^2 + b^2 = c^2", "3^2 + 4^2 = 5^2", "9 + 16 = 25"]}
+{"prompt_id": "math_probability_001", "expected_text": ["P = favourable / total", "P(heads) = 1/2", "P(6) = 1/6"]}
+{"prompt_id": "math_simultaneous_equations_001", "expected_text": ["2x + y = 7", "x - y = 2", "3x = 9", "x = 3", "y = 1"]}
+{"prompt_id": "math_indices_001", "expected_text": ["a^m x a^n = a^(m+n)", "a^m / a^n = a^(m-n)", "(a^m)^n = a^(mn)"]}
+{"prompt_id": "math_ratio_proportion_001", "expected_text": ["3 : 2", "total parts = 5", "one part = 4", "shares = 12 and 8"]}
+{"prompt_id": "math_circle_geometry_001", "expected_text": ["C = 2 pi r", "A = pi r^2", "r = 5 cm", "C = 10 pi", "A = 25 pi"]}
+{"prompt_id": "phys_force_motion_001", "expected_text": ["Force", "Push", "Pull", "Motion"]}
+{"prompt_id": "phys_speed_velocity_001", "expected_text": ["speed = distance / time", "velocity has direction", "m/s"]}
+{"prompt_id": "phys_density_001", "expected_text": ["density = mass / volume", "kg/m^3", "g/cm^3"]}
+{"prompt_id": "phys_pressure_001", "expected_text": ["pressure = force / area", "Pascal", "Pa", "N/m^2"]}
+{"prompt_id": "phys_newtons_second_law_001", "expected_text": ["F = ma", "F = 5 x 3", "F = 15 N"]}
+{"prompt_id": "phys_ohms_law_001", "expected_text": ["V = IR", "V = 12 V", "R = 4 ohm", "I = 3 A"]}
+{"prompt_id": "phys_waves_001", "expected_text": ["amplitude", "wavelength", "frequency", "v = f x lambda"]}
+{"prompt_id": "phys_optics_reflection_001", "expected_text": ["angle of incidence", "angle of reflection", "normal", "angle of incidence = angle of reflection"]}
+{"prompt_id": "phys_electric_circuit_001", "expected_text": ["Battery", "Switch", "Bulb", "Closed circuit", "Current"]}
+{"prompt_id": "phys_kinematics_001", "expected_text": ["v = u + at", "s = ut + 1/2 at^2", "v^2 = u^2 + 2as"]}
+{"prompt_id": "english_sentence_structure_001", "expected_text": ["The dog chased the ball", "Subject", "Verb", "Object"]}
+{"prompt_id": "english_tenses_001", "expected_text": ["Past: played", "Present: play", "Future: will play"]}
+{"prompt_id": "english_punctuation_001", "expected_text": ["full stop", "comma", "question mark", "exclamation mark"]}
+{"prompt_id": "english_parts_of_speech_001", "expected_text": ["Noun", "Pronoun", "Verb", "Adjective", "Adverb", "Preposition", "Conjunction", "Interjection"]}
+{"prompt_id": "english_active_passive_voice_001", "expected_text": ["Active voice", "Passive voice", "The cat ate the fish", "The fish was eaten by the cat"]}
+{"prompt_id": "english_figurative_language_001", "expected_text": ["Simile", "Metaphor", "like or as", "is or was"]}
+{"prompt_id": "english_paragraph_structure_001", "expected_text": ["Point", "Evidence", "Explain", "Link", "PEEL"]}
+{"prompt_id": "english_academic_writing_001", "expected_text": ["Introduction", "Body paragraphs", "Conclusion", "Thesis statement", "Evidence", "Analysis"]}
