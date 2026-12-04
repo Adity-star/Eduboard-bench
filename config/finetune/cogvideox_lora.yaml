@@ -1,0 +1,70 @@
+# LoRA Fine-Tuning Configuration for CogVideoX-2B
+# =====================================================
+# Target GPU:    Free Colab T4 (15GB) or Kaggle P100 (16GB)
+# Min VRAM:      16GB  (LoRA rank 32, fp16, gradient checkpointing)
+# Est. time:     ~90 min for 200 steps on T4 with 10 videos
+#
+# HONEST NOTE ON 8GB VRAM:
+#   No text-to-video model currently supports LoRA fine-tuning within 8GB.
+#   CogVideoX-2B LoRA minimum is 16GB (confirmed from official repo).
+#   An 8GB path would require: INT4/INT8 quantization of frozen weights +
+#   gradient checkpointing + single-frame training (not video), which
+#   fundamentally changes the model and is not recommended for video tasks.
+#   Recommendation: use a T4 (free Colab) or borrow a 16GB GPU.
+#
+# Reference: https://github.com/zai-org/CogVideo/blob/main/finetune/README.md
+
+# --- Model ---
+model_id: "THUDM/CogVideoX-2b"
+model_dtype: "fp16"
+
+# --- LoRA ---
+lora_rank: 32           # 128 for higher quality, more VRAM. 32 fits T4.
+lora_alpha: 32          # Usually equal to rank
+target_modules:         # Transformer attention projections
+  - "to_q"
+  - "to_k"
+  - "to_v"
+  - "to_out.0"
+  - "ff.net.0.proj"
+  - "ff.net.2"
+lora_dropout: 0.05
+
+# --- Dataset ---
+dataset_path: "data/finetune/metadata.jsonl"
+video_column: "video_path"
+caption_column: "caption"
+
+# --- Video encoding ---
+num_frames: 25           # Reduced from 49 to fit T4 VRAM during training
+height: 480
+width: 720
+fps: 8
+
+# --- Training ---
+output_dir: "outputs/checkpoints/cogvideox_lora"
+num_train_steps: 200     # 100-500 steps. 200 gives visible improvement.
+learning_rate: 2.0e-4
+lr_scheduler: "cosine"
+lr_warmup_steps: 20
+gradient_accumulation_steps: 4
+mixed_precision: "fp16"
+gradient_checkpointing: true  # Required for T4 VRAM budget
+seed: 42
+
+# --- Batch ---
+train_batch_size: 1      # Must be 1 on T4 for video
+dataloader_num_workers: 2
+
+# --- Saving ---
+save_steps: 50
+checkpointing_steps: 100
+
+# --- Logging ---
+report_to: "tensorboard"
+logging_steps: 10
+
+# --- Memory optimisations ---
+enable_model_cpu_offload: true  # Offload frozen weights to CPU during forward pass
+enable_vae_slicing: true
+enable_vae_tiling: true

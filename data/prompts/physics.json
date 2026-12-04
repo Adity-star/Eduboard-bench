@@ -17,7 +17,29 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness"],
+    "failure_mode_tags": ["missing_diagram", "push_pull_swapped", "force_not_defined"]
+  },
+  {
+    "id": "phys_states_of_matter_001",
+    "subject": "physics",
+    "grade": "class_4",
+    "prompt": "Draw a whiteboard explaining the three states of matter: solid, liquid, and gas. For each state draw the particle arrangement, write the state name, and give one everyday example. Show that particles are closest in solids and most spread out in gases.",
+    "expected_text": ["solid", "liquid", "gas", "particles"],
+    "expected_steps": [
+      "Draw solid particle arrangement with label and example",
+      "Draw liquid particle arrangement with label and example",
+      "Draw gas particle arrangement with label and example",
+      "Compare the three particle spacings"
+    ],
+    "expected_draw_order": ["solid", "solid example", "liquid", "liquid example", "gas", "gas example", "comparison"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness"],
+    "failure_mode_tags": ["wrong_particle_spacing", "missing_example", "states_in_wrong_order"]
   },
   {
     "id": "phys_speed_velocity_001",
@@ -31,14 +53,15 @@
       "Define velocity",
       "Contrast speed and velocity"
     ],
-    "expected_equations": ["speed = distance / time", "v = d / t"],
     "expected_draw_order": ["speed formula", "example", "velocity definition", "comparison"],
+    "expected_equations": ["speed = distance / time", "v = d / t"],
     "duration_seconds": 25,
     "difficulty": "easy",
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["formula_inverted", "direction_omitted", "unit_error"]
   },
   {
     "id": "phys_density_001",
@@ -52,84 +75,88 @@
       "Give a worked example",
       "Show the calculation"
     ],
-    "expected_equations": ["density = mass / volume", "rho = m / V"],
     "expected_draw_order": ["formula", "units", "example", "calculation"],
+    "expected_equations": ["density = mass / volume", "rho = m / V"],
     "duration_seconds": 20,
     "difficulty": "easy",
     "task_type": "step_by_step",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["formula_inverted", "wrong_unit", "arithmetic_error"]
   },
   {
     "id": "phys_pressure_001",
     "subject": "physics",
     "grade": "class_8",
-    "prompt": "Draw a whiteboard explaining pressure in fluids. Write the formula pressure equals force divided by area, give the unit Pascals, and show why a sharp knife cuts better than a blunt one using the formula.",
-    "expected_text": ["pressure = force / area", "Pascal", "Pa", "N/m^2"],
+    "prompt": "Draw a whiteboard explaining pressure. Write pressure equals force divided by area, give the unit Pascals, and show why a sharp knife cuts better than a blunt one using the formula.",
+    "expected_text": ["pressure = force / area", "Pascal", "Pa"],
     "expected_steps": [
       "Write the pressure formula",
       "State the unit Pascal",
       "Draw sharp and blunt knife",
       "Explain the pressure difference"
     ],
-    "expected_equations": ["P = F / A"],
     "expected_draw_order": ["formula", "unit", "knife diagram", "explanation"],
+    "expected_equations": ["P = F / A"],
     "duration_seconds": 25,
     "difficulty": "easy",
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness"],
+    "failure_mode_tags": ["formula_inverted", "missing_knife_diagram", "wrong_unit"]
   },
   {
     "id": "phys_newtons_second_law_001",
     "subject": "physics",
     "grade": "class_9",
-    "prompt": "Draw a whiteboard teaching Newton's Second Law of Motion. Write the formula F equals ma, explain each variable, give a worked example with a 5 kg object accelerating at 3 m/s squared, and find the net force.",
-    "expected_text": ["F = ma", "F = 5 x 3", "F = 15 N"],
+    "prompt": "Draw a whiteboard teaching Newton's Second Law of Motion. Write F = ma, explain each variable, give a worked example with a 5 kg object accelerating at 3 m/s squared, and find the net force 15 N.",
+    "expected_text": ["F = ma", "F = 15 N"],
     "expected_steps": [
       "State Newton's Second Law",
       "Write F = ma",
       "Identify mass = 5 kg, acceleration = 3 m/s^2",
       "Calculate F = 15 N"
     ],
-    "expected_equations": ["F = m * a", "F = 5 * 3", "F = 15"],
     "expected_draw_order": ["law statement", "formula", "values", "calculation", "answer"],
+    "expected_equations": ["F = m * a", "F = 5 * 3", "F = 15"],
     "duration_seconds": 25,
     "difficulty": "easy",
     "task_type": "step_by_step",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "stroke_order"],
+    "failure_mode_tags": ["wrong_formula", "arithmetic_error", "unit_missing"]
   },
   {
     "id": "phys_ohms_law_001",
     "subject": "physics",
     "grade": "class_10",
-    "prompt": "Draw a whiteboard teaching Ohm's Law. Write V equals IR, label each variable, draw a simple circuit diagram with a battery and resistor, and calculate the current when voltage is 12 V and resistance is 4 ohms.",
+    "prompt": "Draw a whiteboard teaching Ohm's Law. Write V = IR, label each variable, draw a simple circuit diagram, and calculate the current when V = 12 V and R = 4 ohms.",
     "expected_text": ["V = IR", "V = 12 V", "R = 4 ohm", "I = 3 A"],
     "expected_steps": [
-      "Write Ohm's Law V = IR",
+      "Write V = IR",
       "Define V, I, R with units",
       "Draw a circuit diagram",
       "Substitute V = 12, R = 4",
       "Calculate I = 3 A"
     ],
+    "expected_draw_order": ["formula", "variable definitions", "circuit diagram", "substitution", "answer"],
     "expected_equations": ["V = I * R", "I = V / R", "I = 12 / 4", "I = 3"],
-    "expected_draw_order": ["law formula", "variable definitions", "circuit diagram", "substitution", "answer"],
     "duration_seconds": 30,
     "difficulty": "intermediate",
     "task_type": "step_by_step",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "diagram_correctness", "stroke_order"],
+    "failure_mode_tags": ["wrong_formula", "arithmetic_error", "circuit_diagram_missing"]
   },
   {
     "id": "phys_waves_001",
     "subject": "physics",
     "grade": "class_10",
-    "prompt": "Draw a whiteboard explaining wave properties: amplitude, wavelength, frequency, and the wave speed formula. Draw a labelled transverse wave and write the relationship v equals f lambda.",
+    "prompt": "Draw a whiteboard explaining wave properties: amplitude, wavelength, frequency, and the wave speed formula v = f x lambda. Draw a labelled transverse wave.",
     "expected_text": ["amplitude", "wavelength", "frequency", "v = f x lambda"],
     "expected_steps": [
       "Draw a transverse wave",
@@ -144,7 +171,8 @@
     "task_type": "conceptual",
     "split": "validation",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "subject_correctness"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "subject_correctness"],
+    "failure_mode_tags": ["mislabelled_amplitude", "missing_wavelength", "formula_error"]
   },
   {
     "id": "phys_optics_reflection_001",
@@ -155,10 +183,8 @@
     "expected_steps": [
       "Draw a flat mirror",
       "Draw the normal line",
-      "Draw an incident ray",
-      "Label the angle of incidence",
-      "Draw the reflected ray",
-      "Label the angle of reflection",
+      "Draw an incident ray and label angle of incidence",
+      "Draw the reflected ray and label angle of reflection",
       "State the law of reflection"
     ],
     "expected_draw_order": ["mirror", "normal", "incident ray", "angle of incidence", "reflected ray", "angle of reflection", "law statement"],
@@ -167,14 +193,15 @@
     "task_type": "diagram_heavy",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"],
+    "failure_mode_tags": ["missing_normal", "angles_not_labelled", "law_not_stated"]
   },
   {
     "id": "phys_electric_circuit_001",
     "subject": "physics",
     "grade": "class_8",
-    "prompt": "Draw a simple electrical circuit on a whiteboard with a battery, connecting wires, a switch, and a bulb. Label each component, explain how closing the switch completes the circuit, and show current flowing.",
-    "expected_text": ["Battery", "Switch", "Bulb", "Closed circuit", "Current"],
+    "prompt": "Draw a simple electrical circuit on a whiteboard with a battery, connecting wires, a switch, and a bulb. Label each component and explain how closing the switch completes the circuit and allows current to flow.",
+    "expected_text": ["Battery", "Switch", "Bulb", "Current"],
     "expected_steps": [
       "Draw a battery",
       "Draw connecting wires",
@@ -189,13 +216,84 @@
     "task_type": "diagram_heavy",
     "split": "validation",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"],
+    "failure_mode_tags": ["component_missing", "circuit_not_closed", "current_direction_wrong"]
+  },
+  {
+    "id": "phys_energy_types_001",
+    "subject": "physics",
+    "grade": "class_6",
+    "prompt": "Draw a whiteboard introducing six types of energy: kinetic, potential, thermal, electrical, light, and sound. Write each type, give one real-world example, and show that energy can be converted from one type to another using an arrow diagram.",
+    "expected_text": ["kinetic", "potential", "thermal", "electrical", "light", "sound"],
+    "expected_steps": [
+      "Write kinetic energy with example",
+      "Write potential energy with example",
+      "Write thermal energy with example",
+      "Write electrical energy with example",
+      "Write light energy with example",
+      "Write sound energy with example",
+      "Draw an energy conversion arrow"
+    ],
+    "expected_draw_order": ["kinetic", "potential", "thermal", "electrical", "light", "sound", "conversion arrow"],
+    "duration_seconds": 30,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["missing_energy_type", "missing_example", "conversion_not_shown"]
+  },
+  {
+    "id": "phys_food_chain_001",
+    "subject": "physics",
+    "grade": "class_5",
+    "prompt": "Draw a whiteboard explaining a simple food chain: grass -> grasshopper -> frog -> snake -> hawk. Label each organism as producer, primary consumer, secondary consumer, tertiary consumer, or apex predator. Draw arrows to show energy flow direction.",
+    "expected_text": ["producer", "consumer", "grass", "hawk", "energy flow"],
+    "expected_steps": [
+      "Draw and label grass as producer",
+      "Draw and label grasshopper as primary consumer",
+      "Draw and label frog as secondary consumer",
+      "Draw and label snake as tertiary consumer",
+      "Draw and label hawk as apex predator",
+      "Draw arrows showing energy flow"
+    ],
+    "expected_draw_order": ["grass", "grasshopper", "frog", "snake", "hawk", "arrows"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "diagram_heavy",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "diagram_correctness"],
+    "failure_mode_tags": ["wrong_consumer_level", "arrow_direction_reversed", "missing_organism"]
+  },
+  {
+    "id": "phys_light_refraction_001",
+    "subject": "physics",
+    "grade": "class_10",
+    "prompt": "Draw a whiteboard explaining refraction of light. Show a ray of light passing from air into glass at an angle, bending towards the normal. Label the incident ray, refracted ray, normal, angle of incidence, and angle of refraction. State that the ray bends towards the normal when entering a denser medium.",
+    "expected_text": ["refraction", "normal", "angle of incidence", "angle of refraction", "denser medium"],
+    "expected_steps": [
+      "Draw the boundary between air and glass",
+      "Draw the normal at the boundary",
+      "Draw the incident ray and label the angle",
+      "Draw the refracted ray bending towards normal",
+      "Label the angle of refraction",
+      "State the refraction rule"
+    ],
+    "expected_draw_order": ["boundary", "normal", "incident ray", "angle of incidence", "refracted ray", "angle of refraction", "rule"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "diagram_heavy",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness", "stroke_order"],
+    "failure_mode_tags": ["ray_bends_wrong_direction", "missing_normal", "angles_not_labelled"]
   },
   {
     "id": "phys_kinematics_001",
     "subject": "physics",
     "grade": "undergraduate",
-    "prompt": "Draw a whiteboard deriving the kinematic equations for constant acceleration from first principles. Start from the definition of acceleration, integrate to find velocity as a function of time, and integrate again to find displacement. Write all three SUVAT equations.",
+    "prompt": "Draw a whiteboard deriving the three SUVAT kinematic equations for constant acceleration from first principles. Start from the definition of acceleration, integrate to find velocity as a function of time, integrate again to find displacement, and derive v^2 = u^2 + 2as by eliminating t.",
     "expected_text": ["v = u + at", "s = ut + 1/2 at^2", "v^2 = u^2 + 2as"],
     "expected_steps": [
       "Define acceleration as dv/dt",
@@ -203,13 +301,57 @@
       "Integrate velocity to get s = ut + 1/2 at^2",
       "Derive v^2 = u^2 + 2as by eliminating t"
     ],
-    "expected_equations": ["a = dv/dt", "v = u + a*t", "s = u*t + 0.5*a*t**2", "v**2 = u**2 + 2*a*s"],
     "expected_draw_order": ["acceleration definition", "first integration", "second integration", "third equation"],
+    "expected_equations": ["v = u + a*t", "s = u*t + 0.5*a*t**2", "v**2 = u**2 + 2*a*s"],
     "duration_seconds": 40,
     "difficulty": "advanced",
     "task_type": "step_by_step",
     "split": "test",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "teaching_sequence"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness", "teaching_sequence"],
+    "failure_mode_tags": ["wrong_step_order", "algebra_error", "missing_equation", "wrong_integration"]
+  },
+  {
+    "id": "phys_magnetism_001",
+    "subject": "physics",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard explaining magnetism. Show magnetic field lines around a bar magnet, label the north and south poles, explain that field lines go from north to south outside the magnet, and state that like poles repel and unlike poles attract.",
+    "expected_text": ["North", "South", "field lines", "like poles repel", "unlike poles attract"],
+    "expected_steps": [
+      "Draw a bar magnet with N and S labels",
+      "Draw field lines from N to S outside",
+      "State field line direction rule",
+      "State like poles repel",
+      "State unlike poles attract"
+    ],
+    "expected_draw_order": ["bar magnet", "N and S labels", "field lines", "direction rule", "repulsion rule", "attraction rule"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "diagram_heavy",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "diagram_correctness"],
+    "failure_mode_tags": ["field_lines_wrong_direction", "poles_mislabelled", "rules_not_stated"]
+  },
+  {
+    "id": "phys_thermal_expansion_001",
+    "subject": "physics",
+    "grade": "class_8",
+    "prompt": "Draw a whiteboard explaining thermal expansion. Show that solids, liquids, and gases all expand when heated. Draw a metal rod with arrows showing expansion, explain why bridges have expansion joints, and write that expansion happens because particles move faster and need more space.",
+    "expected_text": ["thermal expansion", "expansion joint", "particles move faster"],
+    "expected_steps": [
+      "State that materials expand when heated",
+      "Draw a metal rod with expansion arrows",
+      "Explain expansion joints in bridges",
+      "Explain the particle theory reason"
+    ],
+    "expected_draw_order": ["heading", "metal rod", "expansion arrows", "bridge example", "particle explanation"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["expansion_direction_wrong", "missing_particle_explanation", "bridge_example_missing"]
   }
 ]

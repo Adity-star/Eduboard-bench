@@ -1,5 +1,47 @@
 [
   {
+    "id": "early_letter_a_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching how to write the uppercase letter A. Show stroke 1 as a diagonal line going down-left, stroke 2 as a diagonal line going down-right, and stroke 3 as a short horizontal crossbar in the middle. Number each stroke clearly.",
+    "expected_text": ["A", "Stroke 1", "Stroke 2", "Stroke 3"],
+    "expected_steps": [
+      "Draw stroke 1 diagonal down-left",
+      "Draw stroke 2 diagonal down-right",
+      "Draw stroke 3 horizontal crossbar",
+      "Label all three strokes"
+    ],
+    "expected_draw_order": ["stroke 1", "stroke 2", "stroke 3", "labels"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_stroke_order", "missing_stroke", "stroke_direction_error"]
+  },
+  {
+    "id": "early_word_cat_001",
+    "subject": "english",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching a child to write the word CAT in uppercase letters. Write each letter one at a time left to right, say the letter name, and sound it out: C says k, A says a, T says t. Then blend the sounds to read the word.",
+    "expected_text": ["C", "A", "T", "CAT"],
+    "expected_steps": [
+      "Write C and say its sound k",
+      "Write A and say its sound a",
+      "Write T and say its sound t",
+      "Blend sounds to read CAT"
+    ],
+    "expected_draw_order": ["letter C", "letter A", "letter T", "blending", "word CAT"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_letter_order", "missing_phoneme_label", "letter_reversal"]
+  },
+  {
     "id": "english_sentence_structure_001",
     "subject": "english",
     "grade": "class_5",
@@ -18,7 +60,8 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_svo_label", "missing_underline", "sentence_not_written"]
   },
   {
     "id": "english_tenses_001",
@@ -39,7 +82,8 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_tense_form", "missing_label", "wrong_tense_order"]
   },
   {
     "id": "english_punctuation_001",
@@ -48,10 +92,8 @@
     "prompt": "Draw a whiteboard teaching basic punctuation marks: full stop, comma, question mark, and exclamation mark. Show each symbol, name it, and give one example sentence demonstrating its correct use.",
     "expected_text": ["full stop", "comma", "question mark", "exclamation mark"],
     "expected_steps": [
-      "Show and name the full stop",
-      "Give example sentence with full stop",
-      "Show and name the comma",
-      "Give example sentence with comma",
+      "Show and name the full stop with example",
+      "Show and name the comma with example",
       "Show question mark and example",
       "Show exclamation mark and example"
     ],
@@ -61,7 +103,29 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["missing_symbol", "wrong_usage_example", "wrong_name"]
+  },
+  {
+    "id": "english_adjectives_001",
+    "subject": "english",
+    "grade": "class_4",
+    "prompt": "Draw a whiteboard teaching adjectives. Define an adjective as a describing word. Show how each adjective improves a plain noun phrase, for example a dog becomes a fluffy dog. Give five example adjectives and explain that adjectives come before nouns in English.",
+    "expected_text": ["adjective", "describing word", "fluffy dog"],
+    "expected_steps": [
+      "Define adjective",
+      "Give five example adjectives",
+      "Show adjective improving a noun phrase",
+      "Explain adjective position before noun"
+    ],
+    "expected_draw_order": ["definition", "examples", "noun phrase", "position rule"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["missing_definition", "wrong_part_of_speech", "adjective_after_noun"]
   },
   {
     "id": "english_parts_of_speech_001",
@@ -85,13 +149,14 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["missing_part_of_speech", "wrong_example", "wrong_order"]
   },
   {
     "id": "english_active_passive_voice_001",
     "subject": "english",
     "grade": "class_8",
-    "prompt": "Draw a whiteboard explaining active and passive voice. Show how to convert the sentence 'The cat ate the fish' from active to passive voice. Explain the grammatical structure of each and when to use passive voice in writing.",
+    "prompt": "Draw a whiteboard explaining active and passive voice. Show how to convert the sentence The cat ate the fish from active to passive voice. Explain the grammatical structure of each.",
     "expected_text": ["Active voice", "Passive voice", "The cat ate the fish", "The fish was eaten by the cat"],
     "expected_steps": [
       "Write the active sentence",
@@ -106,7 +171,30 @@
     "task_type": "conceptual",
     "split": "dev",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_transformation", "missing_labels", "agent_phrase_missing"]
+  },
+  {
+    "id": "english_speech_marks_001",
+    "subject": "english",
+    "grade": "class_5",
+    "prompt": "Draw a whiteboard teaching how to punctuate direct speech. Show the rules: open speech marks before the spoken words, close speech marks after, comma before the speech tag, and capital letter at the start. Write two correct examples.",
+    "expected_text": ["speech marks", "comma", "capital letter"],
+    "expected_steps": [
+      "Explain open speech marks",
+      "Write first correct example",
+      "Explain comma before speech tag",
+      "Write second correct example",
+      "Summarise the rules"
+    ],
+    "expected_draw_order": ["rule 1", "example 1", "rule 2", "example 2", "summary"],
+    "duration_seconds": 25,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["missing_speech_marks", "missing_comma", "wrong_capitalisation"]
   },
   {
     "id": "english_figurative_language_001",
@@ -127,7 +215,31 @@
     "task_type": "conceptual",
     "split": "validation",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["definitions_swapped", "missing_examples", "wrong_comparison_word"]
+  },
+  {
+    "id": "english_comprehension_strategy_001",
+    "subject": "english",
+    "grade": "class_6",
+    "prompt": "Draw a whiteboard teaching the SQ3R reading comprehension strategy: Survey, Question, Read, Recite, Review. Write each step in order with a one-sentence description and show how the steps form a cycle.",
+    "expected_text": ["Survey", "Question", "Read", "Recite", "Review", "SQ3R"],
+    "expected_steps": [
+      "Write Survey and describe it",
+      "Write Question and describe it",
+      "Write Read and describe it",
+      "Write Recite and describe it",
+      "Write Review and describe it",
+      "Show the cycle arrow"
+    ],
+    "expected_draw_order": ["Survey", "Question", "Read", "Recite", "Review", "cycle"],
+    "duration_seconds": 25,
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_step_order", "missing_description", "acronym_error"]
   },
   {
     "id": "english_paragraph_structure_001",
@@ -148,13 +260,82 @@
     "task_type": "conceptual",
     "split": "test",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence"],
+    "failure_mode_tags": ["wrong_acronym_order", "missing_element", "no_example"]
+  },
+  {
+    "id": "english_persuasive_writing_001",
+    "subject": "english",
+    "grade": "class_8",
+    "prompt": "Draw a whiteboard explaining persuasive writing techniques. Cover at least five techniques: rhetorical questions, emotive language, statistics, triples, and direct address. Give a brief example of each technique.",
+    "expected_text": ["rhetorical questions", "emotive language", "statistics", "triples", "direct address"],
+    "expected_steps": [
+      "Introduce persuasive techniques",
+      "Explain and exemplify rhetorical questions",
+      "Explain and exemplify emotive language",
+      "Explain and exemplify statistics",
+      "Explain and exemplify triples",
+      "Explain and exemplify direct address"
+    ],
+    "expected_draw_order": ["introduction", "rhetorical questions", "emotive language", "statistics", "triples", "direct address"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_technique", "missing_example", "fewer_than_five_techniques"]
+  },
+  {
+    "id": "english_etymology_001",
+    "subject": "english",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard explaining word roots. Show how the Latin root aud meaning to hear gives audio, audience, and auditorium. Show how the Greek root bio meaning life gives biology, biography, and biodiversity. Explain how knowing roots helps decode unknown words.",
+    "expected_text": ["aud", "audio", "audience", "auditorium", "bio", "biology", "biography", "biodiversity"],
+    "expected_steps": [
+      "Introduce word roots concept",
+      "Write aud and its meaning",
+      "Show audio, audience, auditorium",
+      "Write bio and its meaning",
+      "Show biology, biography, biodiversity",
+      "Explain how to use roots"
+    ],
+    "expected_draw_order": ["introduction", "aud", "aud words", "bio", "bio words", "strategy"],
+    "duration_seconds": 25,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_root_meaning", "missing_word_family", "wrong_language_attribution"]
+  },
+  {
+    "id": "english_poetry_devices_001",
+    "subject": "english",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard explaining five key poetic devices: alliteration, onomatopoeia, personification, hyperbole, and oxymoron. For each device write its name, a one-line definition, and a clear example.",
+    "expected_text": ["alliteration", "onomatopoeia", "personification", "hyperbole", "oxymoron"],
+    "expected_steps": [
+      "Define and exemplify alliteration",
+      "Define and exemplify onomatopoeia",
+      "Define and exemplify personification",
+      "Define and exemplify hyperbole",
+      "Define and exemplify oxymoron"
+    ],
+    "expected_draw_order": ["alliteration", "onomatopoeia", "personification", "hyperbole", "oxymoron"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "conceptual",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_definition", "missing_example", "device_name_error"]
   },
   {
     "id": "english_academic_writing_001",
     "subject": "english",
     "grade": "undergraduate",
-    "prompt": "Draw a whiteboard explaining the structure of an academic essay at undergraduate level. Show the three main sections: introduction, body paragraphs, and conclusion. Explain the function of a thesis statement, the structure of body paragraphs using evidence-analysis, and how the conclusion avoids introducing new ideas.",
+    "prompt": "Draw a whiteboard explaining the structure of an academic essay. Show the three main sections: introduction, body paragraphs, and conclusion. Explain the thesis statement, body paragraph structure using evidence and analysis, and how the conclusion avoids new ideas.",
     "expected_text": ["Introduction", "Body paragraphs", "Conclusion", "Thesis statement", "Evidence", "Analysis"],
     "expected_steps": [
       "Draw the three-part essay structure",
@@ -169,6 +350,7 @@
     "task_type": "conceptual",
     "split": "test",
     "track": "v1",
-    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence", "pedagogical_clarity"]
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "teaching_sequence", "pedagogical_clarity"],
+    "failure_mode_tags": ["missing_section", "thesis_not_explained", "conclusion_introduces_new_idea"]
   }
 ]

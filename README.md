@@ -230,3 +230,37 @@ If you use EduBoard-Bench in your research, please cite:
 ## License
 
 MIT
+
+
+
+Phase 6: Reporting + GIFs ⏱️ 3–4 hours
+
+make_report.py
+
+: generate 
+
+report.md
+
+ with per-model, per-subject, per-language tables + CIs.
+
+Export side-by-side GIFs: 5 worst + 5 best per model, with OCR overlay vs expected text. Use imageio or PIL.
+
+Rewrite README: lead with results table + 2-3 GIFs, method summary, Limitations section (OCR noise, small prompt set, single annotator, compute constraints, dummy vs real clearly marked).
+
+Remove all unverified claims.
+
+Verification: Report generation runs on dummy results. GIF export tested. README passes "honest reporting" check.
+
+Phase 7: Scale Readiness (Light) ⏱️ 2–3 hours
+
+Add --shard i/n flag to split prompts for parallel runs.
+
+Write 
+
+scaling.md
+
+: SLURM batch script template, multi-GPU sharding, result aggregation.
+
+No actual cluster run required.
+
+Verification: Sharding logic tested locally (shard 0/3, 1/3, 2/3 produce disjoint subsets). Scaling doc complete. #

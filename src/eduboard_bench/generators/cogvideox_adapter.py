@@ -90,6 +90,21 @@ class CogVideoXAdapter(ModelAdapter):
             if hasattr(self.pipeline, "enable_attention_slicing"):
                 self.pipeline.enable_attention_slicing()
 
+            # Load LoRA weights if set
+            lora_weights = getattr(self, "_lora_weights", None)
+            if lora_weights:
+                logger.info(f"Loading LoRA weights from {lora_weights}")
+                try:
+                    from peft import PeftModel
+                    self.pipeline.transformer = PeftModel.from_pretrained(
+                        self.pipeline.transformer,
+                        lora_weights,
+                    )
+                    logger.info("LoRA weights loaded successfully")
+                except Exception as e:
+                    logger.error(f"Failed to load LoRA weights: {e}")
+                    raise
+
             logger.info("CogVideoX pipeline loaded successfully")
 
         except Exception as e:

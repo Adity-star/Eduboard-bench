@@ -115,6 +115,15 @@ def main() -> None:
         help="Release GPU memory after each video (slower but safer).",
     )
 
+    parser.add_argument(
+        "--lora-weights",
+        default=None,
+        help=(
+            "Path to a LoRA checkpoint directory to load on top of the base model. "
+            "Produced by scripts/finetune_lora.py."
+        ),
+    )
+
     args = parser.parse_args()
 
     # Check CUDA availability
@@ -177,6 +186,17 @@ def main() -> None:
     except Exception as e:
         logger.error(f"Failed to initialize adapter: {e}")
         sys.exit(1)
+
+    # Load LoRA weights if provided
+    if args.lora_weights:
+        lora_path = Path(args.lora_weights)
+        if not lora_path.exists():
+            logger.error(f"LoRA checkpoint not found: {lora_path}")
+            sys.exit(1)
+        logger.info(f"Will load LoRA weights from: {lora_path}")
+        adapter._lora_weights = str(lora_path)
+    else:
+        adapter._lora_weights = None
 
     # Generate videos
     success_count = 0

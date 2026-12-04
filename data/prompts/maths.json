@@ -1,14 +1,78 @@
 [
   {
+    "id": "early_counting_1_to_5_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching counting from 1 to 5. For each number 1 through 5, write the numeral, draw that many dots in a row, and write the number word underneath. Present each number one at a time.",
+    "expected_text": ["1", "2", "3", "4", "5", "one", "two", "three", "four", "five"],
+    "expected_steps": [
+      "Write 1, draw 1 dot, write one",
+      "Write 2, draw 2 dots, write two",
+      "Write 3, draw 3 dots, write three",
+      "Write 4, draw 4 dots, write four",
+      "Write 5, draw 5 dots, write five"
+    ],
+    "expected_draw_order": ["numeral 1", "dot 1", "word one", "numeral 2", "dots 2", "word two", "numeral 3", "numeral 4", "numeral 5"],
+    "duration_seconds": 25,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_number_word", "wrong_dot_count", "out_of_sequence"]
+  },
+  {
+    "id": "early_addition_basic_001",
+    "subject": "mathematics",
+    "grade": "class_1",
+    "prompt": "Draw a whiteboard teaching simple addition: 2 + 3 = 5. First draw 2 apples, then draw 3 more apples, then count all 5 together. Write the number sentence 2 + 3 = 5 and label the plus sign and equals sign.",
+    "expected_text": ["2 + 3 = 5", "plus", "equals"],
+    "expected_steps": [
+      "Draw 2 apples",
+      "Draw 3 more apples",
+      "Count all apples together",
+      "Write 2 + 3 = 5",
+      "Label plus and equals signs"
+    ],
+    "expected_draw_order": ["2 apples", "3 apples", "counting", "number sentence", "labels"],
+    "expected_equations": ["2 + 3 = 5"],
+    "duration_seconds": 20,
+    "difficulty": "foundational",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["missing_visual_representation", "wrong_sum", "missing_equation"]
+  },
+  {
+    "id": "math_place_value_001",
+    "subject": "mathematics",
+    "grade": "class_3",
+    "prompt": "Draw a whiteboard explaining place value for the number 347. Show hundreds, tens, and units columns. Draw 3 blocks of 100, 4 sticks of 10, and 7 unit cubes. Write the expanded form 300 + 40 + 7 = 347.",
+    "expected_text": ["Hundreds", "Tens", "Units", "300 + 40 + 7 = 347"],
+    "expected_steps": [
+      "Draw place value columns",
+      "Draw 3 hundreds blocks",
+      "Draw 4 tens sticks",
+      "Draw 7 unit cubes",
+      "Write expanded form"
+    ],
+    "expected_draw_order": ["columns", "hundreds", "tens", "units", "expanded form"],
+    "expected_equations": ["300 + 40 + 7 = 347"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_column_label", "missing_expanded_form", "wrong_digit_count"]
+  },
+  {
     "id": "math_linear_equation_001",
     "subject": "mathematics",
     "grade": "class_8",
     "prompt": "Draw a whiteboard explaining how to solve 2x + 3 = 11. Write each step clearly and draw a balance scale.",
-    "expected_text": [
-      "2x + 3 = 11",
-      "2x = 8",
-      "x = 4"
-    ],
+    "expected_text": ["2x + 3 = 11", "2x = 8", "x = 4"],
     "expected_steps": [
       "Write the equation",
       "Draw a balance scale",
@@ -17,30 +81,22 @@
       "Divide both sides by 2",
       "Write x = 4"
     ],
-    "expected_draw_order": [
-      "equation",
-      "balance scale",
-      "subtraction step",
-      "division step",
-      "solution"
-    ],
+    "expected_draw_order": ["equation", "balance scale", "subtraction step", "division step", "solution"],
+    "expected_equations": ["2*x + 3 = 11", "2*x = 8", "x = 4"],
     "duration_seconds": 20,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_step_order", "arithmetic_error", "missing_balance_diagram"]
   },
   {
     "id": "math_fraction_addition_001",
     "subject": "mathematics",
     "grade": "class_5",
     "prompt": "Draw a whiteboard explaining how to add 1/2 and 1/3 using fraction bars. Show the common denominator and final answer.",
-    "expected_text": [
-      "1/2 + 1/3",
-      "3/6 + 2/6",
-      "5/6"
-    ],
+    "expected_text": ["1/2 + 1/3", "3/6 + 2/6", "5/6"],
     "expected_steps": [
       "Write the question",
       "Draw two fraction bars",
@@ -48,266 +104,313 @@
       "Add the fractions",
       "Write the final answer"
     ],
-    "expected_draw_order": [
-      "question",
-      "fraction bars",
-      "common denominator",
-      "addition",
-      "answer"
-    ],
+    "expected_draw_order": ["question", "fraction bars", "common denominator", "addition", "answer"],
+    "expected_equations": ["1/2 + 1/3 = 5/6"],
     "duration_seconds": 25,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_common_denominator", "fraction_bars_missing", "arithmetic_error"]
   },
   {
     "id": "math_triangle_angles_001",
     "subject": "mathematics",
     "grade": "class_7",
     "prompt": "Draw a triangle on a whiteboard and explain that its interior angles add up to 180 degrees. Label the angles A, B, and C.",
-    "expected_text": [
-      "A + B + C = 180°",
-      "Triangle"
-    ],
+    "expected_text": ["A + B + C = 180", "Triangle"],
     "expected_steps": [
       "Draw a triangle",
       "Label angles A, B, and C",
       "Write the angle-sum rule",
       "Give an example"
     ],
-    "expected_draw_order": [
-      "triangle",
-      "angle labels",
-      "rule",
-      "example"
-    ],
+    "expected_draw_order": ["triangle", "angle labels", "rule", "example"],
+    "expected_equations": ["A + B + C = 180"],
     "duration_seconds": 20,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_angle_sum", "missing_labels", "triangle_not_drawn"]
   },
   {
     "id": "math_percentage_001",
     "subject": "mathematics",
     "grade": "class_6",
     "prompt": "Draw a whiteboard explaining how to calculate 20% of 250. Show the conversion of 20% to 0.2 and the final answer.",
-    "expected_text": [
-      "20% of 250",
-      "20% = 0.2",
-      "0.2 × 250 = 50"
-    ],
+    "expected_text": ["20% of 250", "20% = 0.2", "0.2 x 250 = 50"],
     "expected_steps": [
       "Write the question",
       "Convert percentage to decimal",
       "Multiply",
       "Write the answer"
     ],
-    "expected_draw_order": [
-      "question",
-      "percentage conversion",
-      "multiplication",
-      "answer"
-    ],
+    "expected_draw_order": ["question", "percentage conversion", "multiplication", "answer"],
+    "expected_equations": ["0.2 * 250 = 50"],
     "duration_seconds": 15,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency"
-    ]
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_decimal_conversion", "arithmetic_error"]
   },
   {
     "id": "math_area_rectangle_001",
     "subject": "mathematics",
     "grade": "class_5",
     "prompt": "Draw a rectangle on a whiteboard and explain how to calculate its area using length times width. Use 8 cm and 5 cm as examples.",
-    "expected_text": [
-      "Area = length × width",
-      "Area = 8 × 5",
-      "Area = 40 cm²"
-    ],
+    "expected_text": ["Area = length x width", "Area = 8 x 5", "Area = 40 cm^2"],
     "expected_steps": [
       "Draw a rectangle",
       "Label length and width",
       "Write the area formula",
       "Calculate the answer"
     ],
-    "expected_draw_order": [
-      "rectangle",
-      "labels",
-      "formula",
-      "calculation"
-    ],
+    "expected_draw_order": ["rectangle", "labels", "formula", "calculation"],
+    "expected_equations": ["Area = 8 * 5", "Area = 40"],
     "duration_seconds": 20,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "stroke_order"],
+    "failure_mode_tags": ["wrong_formula", "arithmetic_error", "missing_units"]
   },
   {
-    "id": "physics_water_cycle_001",
-    "subject": "physics",
-    "track": "v1",
+    "id": "math_ratio_001",
+    "subject": "mathematics",
     "grade": "class_6",
-    "prompt": "Draw a simple water cycle on a whiteboard showing evaporation, condensation, precipitation, and collection. Label each stage clearly.",
-    "expected_text": [
-      "Evaporation",
-      "Condensation",
-      "Precipitation",
-      "Collection"
-    ],
+    "prompt": "Draw a whiteboard explaining ratio using 3 apples and 5 oranges. Write the ratio of apples to oranges as 3:5. Show how to simplify the equivalent ratio 6:10 to 3:5 by dividing by 2.",
+    "expected_text": ["3:5", "6:10", "apples to oranges"],
     "expected_steps": [
-      "Draw the sun and water body",
-      "Show evaporation",
-      "Draw clouds",
-      "Show rain",
-      "Show collection"
+      "Draw apples and oranges",
+      "Write the ratio 3:5",
+      "Write the equivalent ratio 6:10",
+      "Divide by 2 to simplify",
+      "Show 6:10 = 3:5"
     ],
-    "expected_draw_order": [
-      "sun",
-      "water body",
-      "evaporation arrows",
-      "clouds",
-      "rain",
-      "collection"
-    ],
-    "duration_seconds": 30,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
-  },
-  {
-    "id": "physics_photosynthesis_001",
-    "subject": "physics",
+    "expected_draw_order": ["fruit", "ratio 3:5", "ratio 6:10", "simplification", "result"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
     "track": "v1",
-    "grade": "class_7",
-    "prompt": "Draw a simple photosynthesis diagram on a whiteboard showing sunlight, carbon dioxide, water, oxygen, and glucose. Explain the process in simple steps.",
-    "expected_text": [
-      "Sunlight",
-      "Carbon dioxide",
-      "Water",
-      "Oxygen",
-      "Glucose"
-    ],
-    "expected_steps": [
-      "Draw a plant",
-      "Show sunlight",
-      "Show inputs",
-      "Show outputs",
-      "Explain the process"
-    ],
-    "expected_draw_order": [
-      "plant",
-      "sunlight",
-      "inputs",
-      "outputs",
-      "explanation"
-    ],
-    "duration_seconds": 30,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["ratio_written_inverted", "missing_simplification", "wrong_ratio"]
   },
   {
-    "id": "physics_circuit_001",
-    "subject": "physics",
-    "track": "v1",
-    "grade": "class_8",
-    "prompt": "Draw a simple electrical circuit on a whiteboard with a battery, wire, switch, and bulb. Explain how closing the switch lights the bulb.",
-    "expected_text": [
-      "Battery",
-      "Switch",
-      "Bulb",
-      "Closed circuit"
-    ],
-    "expected_steps": [
-      "Draw a battery",
-      "Draw wires",
-      "Draw a switch",
-      "Draw a bulb",
-      "Explain current flow"
-    ],
-    "expected_draw_order": [
-      "battery",
-      "wires",
-      "switch",
-      "bulb",
-      "current flow"
-    ],
-    "duration_seconds": 25,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
-  },
-  {
-    "id": "english_sentence_structure_001",
-    "subject": "english",
+    "id": "math_long_division_001",
+    "subject": "mathematics",
     "grade": "class_5",
-    "prompt": "Draw a whiteboard explaining subject, verb, and object using the sentence: The dog chased the ball. Underline each part and label it.",
-    "expected_text": [
-      "The dog chased the ball",
-      "Subject",
-      "Verb",
-      "Object"
-    ],
+    "prompt": "Draw a whiteboard teaching long division of 156 by 4. Show each step: how many times 4 goes into 15, subtract to get the remainder, bring down the 6, and write the final answer 39.",
+    "expected_text": ["156 / 4", "remainder 3", "bring down 6", "39"],
     "expected_steps": [
-      "Write the sentence",
-      "Underline the subject",
-      "Underline the verb",
-      "Underline the object",
-      "Label each part"
+      "Set up the division bracket",
+      "Divide 15 by 4 to get 3",
+      "Subtract 12 to get remainder 3",
+      "Bring down the 6",
+      "Divide 36 by 4 to get 9",
+      "Write the answer 39"
     ],
-    "expected_draw_order": [
-      "sentence",
-      "subject",
-      "verb",
-      "object",
-      "labels"
-    ],
-    "duration_seconds": 20,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency",
-      "stroke_order"
-    ]
+    "expected_draw_order": ["division bracket", "first digit 3", "subtraction", "bring down", "second digit 9", "answer"],
+    "expected_equations": ["156 / 4 = 39"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency"],
+    "failure_mode_tags": ["wrong_step_order", "arithmetic_error", "missing_remainder_step", "missing_bring_down"]
   },
   {
-    "id": "english_tenses_001",
-    "subject": "english",
-    "grade": "class_6",
-    "prompt": "Draw a whiteboard explaining the difference between past, present, and future tense using the verb play. Write one example sentence for each tense.",
-    "expected_text": [
-      "Past: played",
-      "Present: play",
-      "Future: will play"
-    ],
+    "id": "math_circle_area_001",
+    "subject": "mathematics",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard teaching the area of a circle. Draw a circle, label its radius r = 7 cm. Write Area = pi x r^2, substitute to get Area = 3.14 x 49, and calculate the answer 153.86 cm^2.",
+    "expected_text": ["Area = pi x r^2", "r = 7 cm", "Area = 153.86 cm^2"],
     "expected_steps": [
-      "Write the verb",
-      "Explain past tense",
-      "Explain present tense",
-      "Explain future tense",
-      "Write examples"
+      "Draw a circle",
+      "Label the radius r = 7 cm",
+      "Write Area = pi r squared",
+      "Substitute r = 7",
+      "Calculate 3.14 x 49",
+      "Write the answer"
     ],
-    "expected_draw_order": [
-      "verb",
-      "past tense",
-      "present tense",
-      "future tense",
-      "examples"
-    ],
+    "expected_draw_order": ["circle", "radius label", "formula", "substitution", "calculation", "answer"],
+    "expected_equations": ["Area = 3.14 * 49", "Area = 153.86"],
     "duration_seconds": 25,
-    "evaluation_focus": [
-      "text_rendering",
-      "temporal_consistency"
-    ]
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["wrong_formula", "arithmetic_error", "missing_units"]
+  },
+  {
+    "id": "math_pythagoras_001",
+    "subject": "mathematics",
+    "grade": "class_9",
+    "prompt": "Draw a whiteboard teaching Pythagoras' theorem. Draw a right-angled triangle, label sides a, b, and hypotenuse c. Write a^2 + b^2 = c^2. Use a = 3, b = 4 to find c = 5.",
+    "expected_text": ["a^2 + b^2 = c^2", "a = 3", "b = 4", "c = 5"],
+    "expected_steps": [
+      "Draw a right-angled triangle",
+      "Label sides a, b, and hypotenuse c",
+      "Write a^2 + b^2 = c^2",
+      "Substitute 9 + 16 = c^2",
+      "Find c = 5"
+    ],
+    "expected_draw_order": ["triangle", "right angle mark", "side labels", "theorem", "substitution", "answer"],
+    "expected_equations": ["a**2 + b**2 = c**2", "9 + 16 = 25", "c = 5"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["mislabelled_hypotenuse", "arithmetic_error", "wrong_step_order", "missing_right_angle_mark"]
+  },
+  {
+    "id": "math_probability_basic_001",
+    "subject": "mathematics",
+    "grade": "class_8",
+    "prompt": "Draw a whiteboard explaining basic probability. Define probability as favourable outcomes divided by total outcomes. Use a fair coin: P(heads) = 1/2. Then use a standard die: P(rolling a 4) = 1/6.",
+    "expected_text": ["P = favourable / total", "P(heads) = 1/2", "P(4) = 1/6"],
+    "expected_steps": [
+      "Define probability",
+      "Draw a coin, calculate P(heads) = 1/2",
+      "Draw a die, calculate P(4) = 1/6",
+      "Note probability is always between 0 and 1"
+    ],
+    "expected_draw_order": ["definition", "coin diagram", "P(heads)", "die diagram", "P(4)", "range note"],
+    "expected_equations": ["P = 1/2", "P = 1/6"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "conceptual",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["wrong_probability", "missing_definition", "probability_outside_range"]
+  },
+  {
+    "id": "math_simultaneous_equations_001",
+    "subject": "mathematics",
+    "grade": "class_10",
+    "prompt": "Draw a whiteboard solving the simultaneous equations 2x + y = 7 and x - y = 2 by elimination. Add the equations to eliminate y, find x = 3, then substitute to find y = 1.",
+    "expected_text": ["2x + y = 7", "x - y = 2", "x = 3", "y = 1"],
+    "expected_steps": [
+      "Write both equations",
+      "Add equations to eliminate y",
+      "Solve to get x = 3",
+      "Substitute x = 3",
+      "Solve to get y = 1",
+      "Verify the solution"
+    ],
+    "expected_draw_order": ["equation 1", "equation 2", "addition step", "x solution", "substitution", "y solution"],
+    "expected_equations": ["2*x + y = 7", "x - y = 2", "x = 3", "y = 1"],
+    "duration_seconds": 30,
+    "difficulty": "intermediate",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["wrong_step_order", "arithmetic_error", "missing_verification"]
+  },
+  {
+    "id": "math_quadratic_formula_001",
+    "subject": "mathematics",
+    "grade": "class_10",
+    "prompt": "Draw a whiteboard teaching the quadratic formula. Write the standard form ax^2 + bx + c = 0, write the quadratic formula, and solve x^2 - 5x + 6 = 0 to find x = 2 and x = 3.",
+    "expected_text": ["ax^2 + bx + c = 0", "x = 2", "x = 3"],
+    "expected_steps": [
+      "Write standard form",
+      "Write the quadratic formula",
+      "Identify a=1, b=-5, c=6",
+      "Substitute values",
+      "Simplify discriminant",
+      "Find x = 2 and x = 3"
+    ],
+    "expected_draw_order": ["standard form", "formula", "identify a b c", "substitution", "discriminant", "roots"],
+    "expected_equations": ["x**2 - 5*x + 6 = 0", "x = 2", "x = 3"],
+    "duration_seconds": 35,
+    "difficulty": "advanced",
+    "task_type": "step_by_step",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["wrong_formula", "arithmetic_error", "missing_discriminant_step", "wrong_roots"]
+  },
+  {
+    "id": "math_multiplication_table_6_001",
+    "subject": "mathematics",
+    "grade": "class_4",
+    "prompt": "Draw a whiteboard showing the 6 times table from 6x1 through 6x10. Write each fact clearly in a column with the answer on the right. Highlight that answers alternate between ending in 6 and 2 (or 0).",
+    "expected_text": ["6 x 1 = 6", "6 x 5 = 30", "6 x 10 = 60"],
+    "expected_steps": [
+      "Write 6x1 through 6x5",
+      "Write 6x6 through 6x10",
+      "Highlight the alternating pattern"
+    ],
+    "expected_draw_order": ["6x1 to 6x5", "6x6 to 6x10", "pattern highlight"],
+    "expected_equations": ["6 * 1 = 6", "6 * 5 = 30", "6 * 10 = 60"],
+    "duration_seconds": 25,
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "dev",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency"],
+    "failure_mode_tags": ["arithmetic_error", "missing_fact", "wrong_pattern_description"]
+  },
+  {
+    "id": "math_calculus_derivative_001",
+    "subject": "mathematics",
+    "grade": "undergraduate",
+    "prompt": "Draw a whiteboard deriving the derivative of f(x) = x^2 from first principles using f'(x) = lim(h->0) [f(x+h) - f(x)] / h. Expand (x+h)^2, simplify, and take the limit to get f'(x) = 2x.",
+    "expected_text": ["f'(x) = lim h->0 [f(x+h) - f(x)] / h", "f(x) = x^2", "f'(x) = 2x"],
+    "expected_steps": [
+      "Write the first principles definition",
+      "Substitute f(x) = x^2",
+      "Expand (x+h)^2",
+      "Simplify the numerator",
+      "Factor out h",
+      "Take the limit",
+      "Write f'(x) = 2x"
+    ],
+    "expected_draw_order": ["definition", "substitution", "expansion", "simplification", "factoring", "limit", "result"],
+    "expected_equations": ["(x+h)**2 = x**2 + 2*x*h + h**2", "f'(x) = 2*x"],
+    "duration_seconds": 45,
+    "difficulty": "advanced",
+    "task_type": "step_by_step",
+    "split": "test",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "stroke_order", "temporal_consistency", "subject_correctness", "teaching_sequence"],
+    "failure_mode_tags": ["wrong_step_order", "algebra_error", "missing_limit_notation", "skipped_expansion"]
+  },
+  {
+    "id": "math_statistics_mean_001",
+    "subject": "mathematics",
+    "grade": "class_7",
+    "prompt": "Draw a whiteboard teaching how to calculate the mean of the data set: 4, 7, 2, 9, 3. Write the formula mean = sum / count, add the five values to get 25, divide by 5, and write the mean = 5.",
+    "expected_text": ["mean = sum / count", "4 + 7 + 2 + 9 + 3 = 25", "25 / 5 = 5", "mean = 5"],
+    "expected_steps": [
+      "Write the mean formula",
+      "List the data values",
+      "Add all values to get 25",
+      "Count the values: 5",
+      "Divide 25 by 5",
+      "Write mean = 5"
+    ],
+    "expected_draw_order": ["formula", "data values", "addition", "count", "division", "answer"],
+    "expected_equations": ["4 + 7 + 2 + 9 + 3 = 25", "25 / 5 = 5"],
+    "duration_seconds": 20,
+    "difficulty": "easy",
+    "task_type": "step_by_step",
+    "split": "validation",
+    "track": "v1",
+    "evaluation_focus": ["text_rendering", "temporal_consistency", "subject_correctness"],
+    "failure_mode_tags": ["arithmetic_error", "missing_formula", "wrong_count"]
   }
 ]
