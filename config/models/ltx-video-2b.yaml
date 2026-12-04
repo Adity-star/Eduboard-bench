@@ -1,0 +1,33 @@
+# LTX-Video 2B 0.9.8-distilled Model Configuration
+# Memory: ~10GB VRAM with bf16 inference
+# License: Custom (free for <$10M annual revenue entities)
+# Reference: https://huggingface.co/Lightricks/LTX-Video
+
+model_id: "Lightricks/LTX-Video"
+adapter_class: "LTXVideoAdapter"
+
+# Device and precision settings
+device: "cuda"
+dtype: "bf16"  # bfloat16 recommended by LTX-Video team
+enable_cpu_offload: true
+
+# Video generation parameters
+num_frames: 121  # LTX-Video format: 8n+1 (e.g., 49, 121, 257)
+height: 512      # Must be divisible by 32
+width: 768       # Must be divisible by 32 (3:2 aspect ratio)
+fps: 24          # LTX-Video can generate smooth 24-30 FPS
+
+# Inference settings
+num_inference_steps: 20  # Distilled version needs fewer steps (15-25 recommended)
+guidance_scale: 3.0      # Lower guidance for distilled models
+
+# Reproducibility
+default_seed: 42
+
+# Notes:
+# - For 16GB VRAM: bf16 + cpu_offload is sufficient
+# - Resolution must be divisible by 32
+# - Frame count must follow 8n+1 format (e.g., 49, 121, 257)
+# - Distilled version is 15× faster than base model
+# - No STG/CFG needed for distilled variant
+# - For even faster generation: reduce to num_frames=49, num_inference_steps=15

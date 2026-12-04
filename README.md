@@ -52,9 +52,43 @@ pip install -e .              # core dependencies
 pip install -e ".[dev]"       # adds pytest
 pip install -e ".[llm]"       # adds google-genai for Gemini judging
 pip install -e ".[replicate]" # adds Replicate provider
+pip install -e ".[generators]" # adds diffusers for real model adapters (CogVideoX, LTX-Video)
 ```
 
 Requires Python 3.10+ and [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) installed on the system.
+
+**GPU users**: See **[GPU Quickstart Guide](docs/gpu_quickstart.md)** for running real video generation models on Colab/Kaggle.
+
+---
+
+## GPU Generation with Real Models (New!)
+
+EduBoard-Bench now supports **real open video generation models** via Hugging Face diffusers:
+
+| Model | VRAM | License | Speed | Quality |
+|-------|------|---------|-------|---------|
+| **CogVideoX-2B** | ~12GB | Apache 2.0 | Medium | Good |
+| **LTX-Video 2B** | ~10GB | Custom* | Fast | Good |
+
+\* Free for entities with <$10M annual revenue
+
+**Quick GPU test** (Colab/Kaggle):
+
+```bash
+# Generate 3 videos with CogVideoX-2B
+python scripts/run_adapter_benchmark.py \
+    --model cogvideox-2b \
+    --limit 3 \
+    --seed 42
+
+# Resume if interrupted
+python scripts/run_adapter_benchmark.py \
+    --model cogvideox-2b \
+    --limit 10 \
+    --resume
+```
+
+See **[GPU Quickstart Guide](docs/gpu_quickstart.md)** for full setup, troubleshooting, and model comparison.
 
 ---
 
@@ -133,8 +167,12 @@ eduboard-bench/
 │   └── build_report.py
 ├── src/eduboard_bench/      # Core evaluation library
 │   ├── evaluation/          # Per-dimension metric modules
-│   ├── generation/          # Video generation providers
+│   ├── generation/          # Video generation providers (legacy)
 │   │   └── providers/       # dummy, replicate, runway, kling, pika
+│   ├── generators/          # Real model adapters (Phase 1)
+│   │   ├── base_adapter.py  # ModelAdapter interface
+│   │   ├── cogvideox_adapter.py  # CogVideoX-2B
+│   │   └── ltx_video_adapter.py  # LTX-Video 2B
 │   ├── human_eval/          # Human evaluation protocol
 │   ├── mathematics/         # SymPy algebraic checker
 │   ├── media/               # Frame extraction and OCR

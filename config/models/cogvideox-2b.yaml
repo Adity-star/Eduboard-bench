@@ -1,0 +1,31 @@
+# CogVideoX-2B Model Configuration
+# Memory: ~12GB VRAM with fp16 inference
+# License: Apache 2.0
+# Reference: https://huggingface.co/THUDM/CogVideoX-2b
+
+model_id: "THUDM/CogVideoX-2b"
+adapter_class: "CogVideoXAdapter"
+
+# Device and precision settings
+device: "cuda"
+dtype: "fp16"  # float16 for memory efficiency
+enable_cpu_offload: true  # Offload model layers to CPU when not in use
+
+# Video generation parameters
+num_frames: 49  # CogVideoX default frame count
+height: 480  # Reduced from 720 for faster generation
+width: 720   # 3:2 aspect ratio
+fps: 8       # Frames per second in output video
+
+# Inference settings
+num_inference_steps: 50  # Denoising steps (higher = better quality, slower)
+guidance_scale: 6.0      # Classifier-free guidance strength
+
+# Reproducibility
+default_seed: 42
+
+# Notes:
+# - For 16GB VRAM: use fp16 + cpu_offload + VAE tiling
+# - Minimum resolution: 480x720 (CogVideoX works best at 720p+)
+# - Frame count must be in CogVideoX's supported range
+# - Reduce num_inference_steps to 30-40 for faster prototyping

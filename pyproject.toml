@@ -29,6 +29,13 @@ llm = [
 replicate = [
     "replicate>=0.25",
 ]
+# Real model adapters (CogVideoX, LTX-Video)
+generators = [
+    "diffusers[torch]>=0.30.0",
+    "accelerate>=0.33.0",
+    "transformers>=4.44.0",
+    "torch>=2.3.0",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
