@@ -70,11 +70,15 @@ python scripts/evaluate_videos.py \
     --reports-dir outputs/reports/cogvideox-2b
 ```
 
-### 5. Generate Report
+Outputs:
+- `outputs/reports/cogvideox-2b/summary.md` — human-readable table (5 metrics + aggregate)
+- `outputs/reports/cogvideox-2b/full_metrics.csv` — per-video scores
+- `outputs/reports/cogvideox-2b/results.json` — full detail including per-frame OCR
+
+### 5. View Results
 
 ```bash
-# Report is written automatically by evaluate_videos.py
-# Check outputs/reports/cogvideox-2b/summary.md
+cat outputs/reports/cogvideox-2b/summary.md
 ```
 
 ---

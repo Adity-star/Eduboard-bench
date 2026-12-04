@@ -71,7 +71,31 @@ class DummyJudge(BaseJudge):
             else 100.0
         )
 
-        stroke_score = 100.0 if expected_draw_order else 100.0
+        # Stroke order: check first-appearance order heuristically
+        if expected_draw_order:
+            combined = " ".join(recognized_frame_text)
+            first_seen = []
+            for item in expected_draw_order:
+                for idx, frame_text in enumerate(recognized_frame_text):
+                    if any(w.lower() in frame_text.lower()
+                           for w in item.split() if len(w) > 3):
+                        first_seen.append(idx)
+                        break
+                else:
+                    first_seen.append(None)
+
+            appeared = [i for i in first_seen if i is not None]
+            if len(appeared) >= 2:
+                in_order = sum(
+                    1 for a, b in zip(appeared, appeared[1:]) if a <= b
+                )
+                stroke_score = (in_order / (len(appeared) - 1)) * 100
+            elif appeared:
+                stroke_score = 100.0
+            else:
+                stroke_score = 0.0
+        else:
+            stroke_score = 100.0
 
         return JudgeResult(
             instruction_following_score=round(instruction_score, 2),
