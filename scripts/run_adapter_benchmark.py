@@ -201,7 +201,7 @@ def main() -> None:
         # Generate video
         try:
             manifest = adapter.generate(
-                prompt=record.text,
+                prompt=record.prompt,
                 output_path=output_path,
                 seed=args.seed,
             )
@@ -226,13 +226,13 @@ def main() -> None:
             
             # Still write a failure record to manifest
             from eduboard_bench.generators import GenerationManifest
-            from datetime import datetime
+            from datetime import datetime, timezone
             
             failure_manifest = GenerationManifest(
                 prompt_id=prompt_id,
                 model=config["model_id"],
                 seed=args.seed,
-                timestamp=datetime.utcnow().isoformat() + "Z",
+                timestamp=datetime.now(timezone.utc).isoformat(),
                 params={},
                 video_path=str(output_path),
                 success=False,

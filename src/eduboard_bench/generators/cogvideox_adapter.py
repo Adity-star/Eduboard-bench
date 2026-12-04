@@ -10,7 +10,7 @@ References:
 - Diffusers docs: https://huggingface.co/docs/diffusers/api/pipelines/cogvideox
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 import logging
@@ -116,7 +116,7 @@ class CogVideoXAdapter(ModelAdapter):
             GenerationManifest with generation metadata
         """
         start_time = time.time()
-        timestamp = datetime.utcnow().isoformat() + "Z"
+        timestamp = datetime.now(timezone.utc).isoformat()
 
         # Merge kwargs with defaults
         gen_params = {
